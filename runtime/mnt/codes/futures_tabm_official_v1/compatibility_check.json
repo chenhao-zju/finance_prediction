@@ -1,0 +1,45 @@
+{
+  "tabm.py": {
+    "original_sha256": "fc654af6a16bac53d893a8265c79d7af4ebddcb95ad0d600cc6b6bc6b7317ade",
+    "patched_sha256": "53d3d62dd6648641fa98cf11e934b6bde42fe6a7013a73355208448d7ad4f024",
+    "change": "postpone annotations; TabM.make dict union replaced by equivalent dict merge",
+    "all_other_source_ast_unchanged": true
+  },
+  "rtdl_num_embeddings.py": {
+    "original_sha256": "48dfc019d447e0cd225deb8b8145b3efa8b42cde9aa314772d6e234753e1cee1",
+    "patched_sha256": "5a8aefbe364aa3fea60186eb4e983940dfad620904e7e3b5fb2e3a245cfceecd",
+    "change": "postpone annotations",
+    "all_other_source_ast_unchanged": true
+  },
+  "plain": {
+    "shape": [
+      64,
+      8,
+      1
+    ],
+    "loss": 1.2798733711242676,
+    "gradient_finite": true
+  },
+  "linear_relu": {
+    "shape": [
+      64,
+      8,
+      1
+    ],
+    "loss": 0.9297611117362976,
+    "gradient_finite": true
+  },
+  "piecewise": {
+    "shape": [
+      64,
+      8,
+      1
+    ],
+    "loss": 0.9425939321517944,
+    "gradient_finite": true
+  },
+  "torch": "1.13.1+cu116",
+  "tabm": "0.0.3",
+  "python": "3.8.15 (default, Nov 24 2022, 15:19:38) \n[GCC 11.2.0]",
+  "caveat": "official numerical architecture, Python syntax compatibility patch; no paper-recipe reproduction claimed"
+}

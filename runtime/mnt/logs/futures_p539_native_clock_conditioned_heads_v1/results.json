@@ -1,0 +1,766 @@
+{
+  "rows": 9803226,
+  "months": [
+    "2018-01",
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09",
+    "2018-10",
+    "2018-11",
+    "2018-12",
+    "2019-01",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04",
+    "2020-05",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02"
+  ],
+  "key_sha256": "7f53a5a5bc4cfd8303ffede6e7f61048ee3e4357f96731b575ffa2a7d0dfb2e3",
+  "inputs": [
+    "/mnt/datasets/minDataSum/A.csv",
+    "/mnt/datasets/minDataSum/AG.csv",
+    "/mnt/datasets/minDataSum/AL.csv",
+    "/mnt/datasets/minDataSum/AP.csv",
+    "/mnt/datasets/minDataSum/AU.csv",
+    "/mnt/datasets/minDataSum/B.csv",
+    "/mnt/datasets/minDataSum/BU.csv",
+    "/mnt/datasets/minDataSum/C.csv",
+    "/mnt/datasets/minDataSum/CF.csv",
+    "/mnt/datasets/minDataSum/CJ.csv",
+    "/mnt/datasets/minDataSum/CS.csv",
+    "/mnt/datasets/minDataSum/CU.csv",
+    "/mnt/datasets/minDataSum/CY.csv",
+    "/mnt/datasets/minDataSum/EB.csv",
+    "/mnt/datasets/minDataSum/EG.csv",
+    "/mnt/datasets/minDataSum/FB.csv",
+    "/mnt/datasets/minDataSum/FG.csv",
+    "/mnt/datasets/minDataSum/FU.csv",
+    "/mnt/datasets/minDataSum/HC.csv",
+    "/mnt/datasets/minDataSum/I.csv",
+    "/mnt/datasets/minDataSum/J.csv",
+    "/mnt/datasets/minDataSum/JD.csv",
+    "/mnt/datasets/minDataSum/JM.csv",
+    "/mnt/datasets/minDataSum/L.csv",
+    "/mnt/datasets/minDataSum/M.csv",
+    "/mnt/datasets/minDataSum/MA.csv",
+    "/mnt/datasets/minDataSum/NI.csv",
+    "/mnt/datasets/minDataSum/NR.csv",
+    "/mnt/datasets/minDataSum/OI.csv",
+    "/mnt/datasets/minDataSum/P.csv",
+    "/mnt/datasets/minDataSum/PB.csv",
+    "/mnt/datasets/minDataSum/PG.csv",
+    "/mnt/datasets/minDataSum/PP.csv",
+    "/mnt/datasets/minDataSum/RB.csv",
+    "/mnt/datasets/minDataSum/RM.csv",
+    "/mnt/datasets/minDataSum/RR.csv",
+    "/mnt/datasets/minDataSum/RU.csv",
+    "/mnt/datasets/minDataSum/SA.csv",
+    "/mnt/datasets/minDataSum/SC.csv",
+    "/mnt/datasets/minDataSum/SF.csv",
+    "/mnt/datasets/minDataSum/SM.csv",
+    "/mnt/datasets/minDataSum/SN.csv",
+    "/mnt/datasets/minDataSum/SP.csv",
+    "/mnt/datasets/minDataSum/SR.csv",
+    "/mnt/datasets/minDataSum/SS.csv",
+    "/mnt/datasets/minDataSum/TA.csv",
+    "/mnt/datasets/minDataSum/UR.csv",
+    "/mnt/datasets/minDataSum/V.csv",
+    "/mnt/datasets/minDataSum/Y.csv",
+    "/mnt/datasets/minDataSum/ZC.csv",
+    "/mnt/datasets/minDataSum/ZN.csv"
+  ],
+  "columns": [
+    "current",
+    "quarter_squared",
+    "full_squared_one",
+    "full_squared_four",
+    "quarter_point",
+    "quarter_mean",
+    "quarter_sign",
+    "full_point",
+    "full_mean",
+    "full_sign",
+    "repeat_point",
+    "repeat_mean",
+    "repeat_sign",
+    "quarter_mixed_point",
+    "quarter_mixed_mean",
+    "quarter_mixed_sign",
+    "first_mixed_point",
+    "first_mixed_mean",
+    "first_mixed_sign",
+    "second_mixed_point",
+    "second_mixed_mean",
+    "second_mixed_sign",
+    "first_diagonal_point",
+    "first_diagonal_mean",
+    "first_diagonal_sign",
+    "second_diagonal_point",
+    "second_diagonal_mean",
+    "second_diagonal_sign",
+    "third_attention_point",
+    "third_attention_mean",
+    "third_attention_sign",
+    "fourth_attention_point",
+    "fourth_attention_mean",
+    "fourth_attention_sign",
+    "third_mixed_point",
+    "third_mixed_mean",
+    "third_mixed_sign",
+    "fourth_mixed_point",
+    "fourth_mixed_mean",
+    "fourth_mixed_sign",
+    "third_diagonal_point",
+    "third_diagonal_mean",
+    "third_diagonal_sign",
+    "fourth_diagonal_point",
+    "fourth_diagonal_mean",
+    "fourth_diagonal_sign",
+    "latent_adapter_point",
+    "latent_adapter_mean",
+    "latent_adapter_sign",
+    "clock_adapter_point",
+    "clock_adapter_mean",
+    "clock_adapter_sign",
+    "target"
+  ],
+  "source_sha256": "696c0da2c8511e58088b5c52f21108b3e1d5204e7e039fbca06be9a7e20bd29d",
+  "heads_sha256": "a25bb67283af73473dc73a95f5632d1d0fa39810da1e4c036c89c833c48f4ffa",
+  "references": [
+    {
+      "source": "3a7a3a05e684998ea5a0b98a7670ac99e40788e4d1f2c7b71eb960622c0eb011",
+      "rows": "636f71d182f27f8c38ece42b0dbc4ff78fa4e25f64edf6d2e7c8688719f91b17"
+    },
+    {
+      "source": "e066b4ab609e17f7c5ebdac68ce7a8e3c46a833057300cefaa4786dffd480763",
+      "rows": "2abb0bb6484c2d0a9e2ea94fc616fa9ae37af05f7921d04a6df378407759f166"
+    },
+    {
+      "source": "87785a1714c3be74903629b2313ff39c80697ec5c7d6f020f63e07c3f48c7a58",
+      "rows": "a80008e7d5761e2a4dde9aeffc351f1914e621d92b6b379d3437ab2dce9915b8"
+    },
+    {
+      "source": "af991dfe2890336616318166b75338bb3876c8c2512379079180ef0b7ac36b8a",
+      "rows": "2b8486aa55b0558e255ec8defb77b5ab769cf7860acf682615d0378d0b1632aa"
+    },
+    {
+      "source": "d502b2910ff02b0e52af531906d35c3d9ea9011a168033dd70ff3f240730911e",
+      "rows": "ea2acba4af1de1a16792f8dbcb5b4a2628c365649517171f4af139d8c92eb1e3"
+    },
+    {
+      "source": "dd22e3a857ff1c684040f28a14019cec70035732fe099c9b3014541b8c969317",
+      "rows": "52346f93d2f4bf0216934e40196c6fd28b977b7baa91d4af8c8342f782961d69"
+    },
+    {
+      "source": "c540d54554908554529649993e6b6043d3d18cfff58b9578f94edf90038cbc9a",
+      "rows": "6e2c5b724d12829c6b224fd6656e8b4bb00642c5fe3cc374335ec96bca536135"
+    },
+    {
+      "source": "d2cbfbb472c8c09d53e12bd4e8f20a885497639449bd1754112e1347b7f1d33d",
+      "rows": "48e538e7a0b8415b7f3fb6035144cc5bfae8cd85414e976b8e9ad205a25c7e95"
+    },
+    {
+      "source": "7f1f6129ba59ab23b2e7f37e3b848311c6cc1606b2154d3c7d09066d4ce04e82",
+      "rows": "4ece0e97a54b5250513f05e7830fd96e9af4e9db9280d55f498213728114e727"
+    },
+    {
+      "source": "756fca3ab8088609dc58b11eda03471fe369a7dd6cdc7626b74b43100a2b70c1",
+      "rows": "3d8f59693b941eacd2296b29326f8f10df34fb5ef8ceb54f63eb9a005160d5f7"
+    },
+    {
+      "source": "f705984f21302a6918162ca388046432ca1e8df3a75461e7bdd1253c24bb4cb8",
+      "rows": "a7d5595276e80527c3a93be84c6d9d4511377b01a8834fd210eb7efca27dfada"
+    }
+  ],
+  "archive_sha256": "253762caa89bba95a3dc42b2c584bbe4477f49cde4ab4a6504f07679cee77d39",
+  "forecast_sha256": "34877123fc470657eb4710f179254dfa022c11720a3f5563692cf69ef621ec81",
+  "folds": {
+    "2018-01": {
+      "rows": 9645439,
+      "quarter": 2412890,
+      "sixteenth": 603228,
+      "scored": 670131,
+      "updates": 1180,
+      "four_pass_updates": 4720,
+      "adapter_updates": [
+        1180,
+        1180
+      ],
+      "train_clock_groups": [
+        3227795,
+        3464111,
+        978667,
+        1974866
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 25201440,
+      "last": 25201439,
+      "batch_min": 8174,
+      "batch_max": 8175,
+      "center": [
+        -2.55577386408673,
+        -1.3563503837924078,
+        -0.7100043819174386,
+        -0.3067832330361691,
+        0.00018651566549491186,
+        0.30716085239435303,
+        0.708473961943513,
+        1.3522496055309805,
+        2.5500250896791377
+      ],
+      "before_2018": 9645439
+    },
+    "2018-04": {
+      "rows": 10289652,
+      "quarter": 2573533,
+      "sixteenth": 643279,
+      "scored": 710774,
+      "updates": 1260,
+      "four_pass_updates": 5040,
+      "adapter_updates": [
+        1260,
+        1260
+      ],
+      "train_clock_groups": [
+        3457229,
+        3687672,
+        1042127,
+        2102624
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 25331040,
+      "last": 25331039,
+      "batch_min": 8166,
+      "batch_max": 8167,
+      "center": [
+        -2.557484521313203,
+        -1.3559927927416693,
+        -0.7098702608964321,
+        -0.30666431670303473,
+        0.0001563888241900685,
+        0.3069871019612241,
+        0.7083750861304724,
+        1.3521146398691617,
+        2.552587897250651
+      ],
+      "before_2018": 9874269
+    },
+    "2018-07": {
+      "rows": 11014218,
+      "quarter": 2755167,
+      "sixteenth": 688451,
+      "scored": 783599,
+      "updates": 1348,
+      "four_pass_updates": 5392,
+      "adapter_updates": [
+        1348,
+        1348
+      ],
+      "train_clock_groups": [
+        3720869,
+        3935300,
+        1112688,
+        2245361
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 25463520,
+      "last": 25463519,
+      "batch_min": 8170,
+      "batch_max": 8171,
+      "center": [
+        -2.5570879104021627,
+        -1.3557434318408086,
+        -0.7097978582187144,
+        -0.30658428996156456,
+        0.00017806250597585322,
+        0.3068850954743398,
+        0.7083266889646456,
+        1.3521115192791309,
+        2.5543810633287296
+      ],
+      "before_2018": 9874269
+    },
+    "2018-10": {
+      "rows": 11811591,
+      "quarter": 2954482,
+      "sixteenth": 738288,
+      "scored": 754337,
+      "updates": 1444,
+      "four_pass_updates": 5776,
+      "adapter_updates": [
+        1444,
+        1444
+      ],
+      "train_clock_groups": [
+        4015624,
+        4205323,
+        1189635,
+        2401009
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 25596000,
+      "last": 25595999,
+      "batch_min": 8179,
+      "batch_max": 8180,
+      "center": [
+        -2.5570373317694157,
+        -1.355667693008534,
+        -0.7098363544461577,
+        -0.30664071594943976,
+        0.00014416608517370374,
+        0.3068902243619786,
+        0.7082940767450899,
+        1.3519635041675913,
+        2.554789329215453
+      ],
+      "before_2018": 9874269
+    },
+    "2019-01": {
+      "rows": 12301531,
+      "quarter": 3077269,
+      "sixteenth": 768946,
+      "scored": 746706,
+      "updates": 1504,
+      "four_pass_updates": 6016,
+      "adapter_updates": [
+        1504,
+        1504
+      ],
+      "train_clock_groups": [
+        4250981,
+        4341966,
+        1228778,
+        2479806
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 25727040,
+      "last": 25727039,
+      "batch_min": 8179,
+      "batch_max": 8180,
+      "center": [
+        -2.557668648507041,
+        -1.3558530028875555,
+        -0.7099961898092991,
+        -0.3066974968848595,
+        0.0001925632116888587,
+        0.30704607736530676,
+        0.7084926451226771,
+        1.3517747094066785,
+        2.5527409042416442
+      ],
+      "before_2018": 9637628
+    },
+    "2019-04": {
+      "rows": 12666434,
+      "quarter": 3167918,
+      "sixteenth": 791485,
+      "scored": 751581,
+      "updates": 1548,
+      "four_pass_updates": 6192,
+      "adapter_updates": [
+        1548,
+        1548
+      ],
+      "train_clock_groups": [
+        4445581,
+        4432860,
+        1255200,
+        2532793
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 25856640,
+      "last": 25856639,
+      "batch_min": 8182,
+      "batch_max": 8183,
+      "center": [
+        -2.5555265424770948,
+        -1.3556902402871231,
+        -0.710246629610544,
+        -0.3068361165143548,
+        0.00020162347506003426,
+        0.3072413589403717,
+        0.7088232977590284,
+        1.3514423809401945,
+        2.551450413906423
+      ],
+      "before_2018": 9271296
+    },
+    "2019-07": {
+      "rows": 13022776,
+      "quarter": 3256562,
+      "sixteenth": 813679,
+      "scored": 891749,
+      "updates": 1592,
+      "four_pass_updates": 6368,
+      "adapter_updates": [
+        1592,
+        1592
+      ],
+      "train_clock_groups": [
+        4648787,
+        4512746,
+        1279049,
+        2582194
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 25989120,
+      "last": 25989119,
+      "batch_min": 8180,
+      "batch_max": 8181,
+      "center": [
+        -2.5553789949144257,
+        -1.3555533727377476,
+        -0.7102634002309437,
+        -0.3069564833227573,
+        0.00019147051019033525,
+        0.3072632965785167,
+        0.7087941258224197,
+        1.351263978008041,
+        2.550263762644751
+      ],
+      "before_2018": 8858575
+    },
+    "2019-10": {
+      "rows": 13429666,
+      "quarter": 3357283,
+      "sixteenth": 839213,
+      "scored": 869071,
+      "updates": 1640,
+      "four_pass_updates": 6560,
+      "adapter_updates": [
+        1640,
+        1640
+      ],
+      "train_clock_groups": [
+        4858919,
+        4617550,
+        1309417,
+        2643780
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 26121600,
+      "last": 26120310,
+      "batch_min": 8188,
+      "batch_max": 8189,
+      "center": [
+        -2.555147178898795,
+        -1.3555818840482032,
+        -0.7103473832618625,
+        -0.30725698317370187,
+        0.00018090786448933345,
+        0.30746652308268047,
+        0.7088355873623593,
+        1.351351204746634,
+        2.5507523709090116
+      ],
+      "before_2018": 8392320
+    },
+    "2020-01": {
+      "rows": 13808716,
+      "quarter": 3452241,
+      "sixteenth": 862588,
+      "scored": 637003,
+      "updates": 1688,
+      "four_pass_updates": 6752,
+      "adapter_updates": [
+        1688,
+        1688
+      ],
+      "train_clock_groups": [
+        5041748,
+        4722146,
+        1340413,
+        2704409
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 26252640,
+      "last": 26251350,
+      "batch_min": 8180,
+      "batch_max": 8181,
+      "center": [
+        -2.5556621908287833,
+        -1.355510257633423,
+        -0.7104758964929503,
+        -0.3074829563656994,
+        0.00020420302844316628,
+        0.30771631996251175,
+        0.7088820916986939,
+        1.350984798929978,
+        2.550295258097288
+      ],
+      "before_2018": 7940825
+    },
+    "2020-04": {
+      "rows": 13985163,
+      "quarter": 3495325,
+      "sixteenth": 873539,
+      "scored": 780887,
+      "updates": 1708,
+      "four_pass_updates": 6832,
+      "adapter_updates": [
+        1708,
+        1708
+      ],
+      "train_clock_groups": [
+        5007086,
+        4835071,
+        1373570,
+        2769436
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 26383680,
+      "last": 26381700,
+      "batch_min": 8188,
+      "batch_max": 8189,
+      "center": [
+        -2.5550640965684903,
+        -1.3554621677511827,
+        -0.7105178223838738,
+        -0.3076148354788228,
+        0.00020663701497070116,
+        0.30781546784875347,
+        0.7090708831745274,
+        1.350782259584341,
+        2.54954286433213
+      ],
+      "before_2018": 7383331
+    },
+    "2020-07": {
+      "rows": 14067171,
+      "quarter": 3515579,
+      "sixteenth": 878049,
+      "scored": 1000402,
+      "updates": 1720,
+      "four_pass_updates": 6880,
+      "adapter_updates": [
+        1720,
+        1720
+      ],
+      "train_clock_groups": [
+        4883259,
+        4945115,
+        1405877,
+        2832920
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 26516160,
+      "last": 26513429,
+      "batch_min": 8178,
+      "batch_max": 8179,
+      "center": [
+        -2.5535045684610465,
+        -1.3557167135179737,
+        -0.710890376566299,
+        -0.3080051490761715,
+        0.00022663791567924068,
+        0.3081853187886675,
+        0.7094983997989524,
+        1.3510315894184108,
+        2.5467349959289742
+      ],
+      "before_2018": 6770960
+    },
+    "2020-10": {
+      "rows": 14400824,
+      "quarter": 3598810,
+      "sixteenth": 899383,
+      "scored": 887201,
+      "updates": 1760,
+      "four_pass_updates": 7040,
+      "adapter_updates": [
+        1760,
+        1760
+      ],
+      "train_clock_groups": [
+        4993589,
+        5065501,
+        1440646,
+        2901088
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 26648640,
+      "last": 26648639,
+      "batch_min": 8182,
+      "batch_max": 8183,
+      "center": [
+        -2.5509790499433858,
+        -1.3557269420915026,
+        -0.7111109702157049,
+        -0.3082966089662645,
+        0.00022151546426384155,
+        0.30848545522857357,
+        0.7097542557379927,
+        1.3506869528176928,
+        2.5458373542766664
+      ],
+      "before_2018": 6134833
+    },
+    "2021-01": {
+      "rows": 14695472,
+      "quarter": 3672943,
+      "sixteenth": 917512,
+      "scored": 319785,
+      "updates": 1796,
+      "four_pass_updates": 7184,
+      "adapter_updates": [
+        1796,
+        1796
+      ],
+      "train_clock_groups": [
+        5082061,
+        5176491,
+        1472727,
+        2964193
+      ],
+      "restore_relative_rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cutoff": 26779680,
+      "last": 26779679,
+      "batch_min": 8182,
+      "batch_max": 8183,
+      "center": [
+        -2.550220932830778,
+        -1.35616776941338,
+        -0.7113546396009341,
+        -0.3086835898063269,
+        0.00021888201792306572,
+        0.30894173483562626,
+        0.7101351707382265,
+        1.3505796980065758,
+        2.5448015861621904
+      ],
+      "before_2018": 5536819
+    }
+  },
+  "latest_label": [
+    25290749,
+    25331071,
+    25374389,
+    25414020,
+    25463549,
+    25505430,
+    25551393,
+    25596031,
+    25635780,
+    25683870,
+    25727069,
+    25766820,
+    25816357,
+    25856671,
+    25898550,
+    25943940,
+    25989155,
+    26029589,
+    26076995,
+    26120310,
+    26164260,
+    26209499,
+    26251350,
+    26296740,
+    26329860,
+    26381700,
+    26427780,
+    26470980,
+    26513429,
+    26559408,
+    26604029,
+    26648669,
+    26691299,
+    26735189,
+    26779710,
+    26823779,
+    26866229,
+    26870549
+  ],
+  "checkpoints": {
+    "2018-01_adapters.pt": "79f8c2788a7eaf65e48309b0b6d8e4ce1a94eec3c0656368b601b50ff897febf",
+    "2018-04_adapters.pt": "34af35ae106bf888bb3f7bbcf949e9be4938b129e2d3955371e4fc0322bc4d30",
+    "2018-07_adapters.pt": "bad947570f3ffa8a92b5110a252e573b386f2c16f676d1b8d650af901d9c78c6",
+    "2018-10_adapters.pt": "819a9f4ad475eb8c7810aca5be6623d7bd1d47f1120bd4fa65d803798280f989",
+    "2019-01_adapters.pt": "b4973456cf3cdb0f20e6784a2e14188cb301c3f57cb3aa661b0a6b3bb9be334d",
+    "2019-04_adapters.pt": "41e2bb9c27bcd5e46952906aff8c2243fdc314999dda8b5336cb2ad7d21297ef",
+    "2019-07_adapters.pt": "00883987116f4eb924dd3444469b9c458d185a77359fd16942388c3585d9c9dc",
+    "2019-10_adapters.pt": "2bc90da12ff8bd28fd9936d75761eb27e7affa04b0a3110704ecde228b80b8cb",
+    "2020-01_adapters.pt": "3354dad036231dfec29e23cc7887161dd34bfc3c91ee55b289954610e061b2a5",
+    "2020-04_adapters.pt": "5f03462618d49ebc2c7d910400dd5a6837bdc5642400279b432fa21fe7cfb33c",
+    "2020-07_adapters.pt": "7c4bfa481abffcf3957801a1f006cd5e3547d2f4efdb166a1ee504cd1c6149a3",
+    "2020-10_adapters.pt": "bdda10fc7bceccaac728ebb43293e874029b52f521decd78945fda4c14f99348",
+    "2021-01_adapters.pt": "42366c74eb028ac47c081fbdcf954599f1f668cbf10967deb1aea89e0a1fbd38"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "train_year": 2017,
+  "rows": 3133153,
+  "device": "cuda",
+  "seed": 480,
+  "epochs": [
+    {
+      "file": "decor1.pt",
+      "max_abs_weight_delta": 0.0,
+      "sha256": "b2a4d26e2b0af14bd8038646d7384deca2c78c3187f32a88b5e0b74d12fb035b"
+    },
+    {
+      "file": "decor2.pt",
+      "max_abs_weight_delta": 0.0,
+      "sha256": "f4dcadcac253087c734d17225c38426c777a4836e6dab52c6bdf4d4f87dab465"
+    },
+    {
+      "file": "decor3.pt",
+      "max_abs_weight_delta": 0.0,
+      "sha256": "197a7605e8cac84e1bd472b2cceaa8e5093da87e5a51e747c067134e5f2c7ff8"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "best": {
+    "plain": {
+      "tag": "plain_e04",
+      "epoch": 4,
+      "ic": 0.08925223931916312
+    },
+    "cosine": {
+      "tag": "cosine_e04",
+      "epoch": 4,
+      "ic": 0.07605003887477331
+    }
+  },
+  "original_best": {
+    "plain": {
+      "tag": "original_plain_e04",
+      "epoch": 4,
+      "ic": 0.08074601701521321
+    },
+    "cosine": {
+      "tag": "original_cosine_e04",
+      "epoch": 4,
+      "ic": 0.07309471133454769
+    }
+  },
+  "method": "plain",
+  "control": "tabm_two_seed_e04",
+  "gain": 0.005733408148563865,
+  "matched_gain": 0.008506222303949915,
+  "native_ic": 0.0808851142558411,
+  "qualified": true
+}

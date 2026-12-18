@@ -1,0 +1,17 @@
+{
+  "train_end_exclusive": "2017-01-01",
+  "validation_end_exclusive": "2018-01-01",
+  "train_max_rows": 2000000,
+  "training_seed": 17,
+  "learning_rate": 0.0005,
+  "batch": 2048,
+  "epochs": 8,
+  "sequence_length": 32,
+  "candidate_models": [
+    "matched_mlp",
+    "gru32"
+  ],
+  "rule": "all original valid 2017 labels pooled, no test-year access",
+  "target_ic": 0.9,
+  "interpretation": "expanded matched experiment after v3: 2M historical rows, eight epochs; selection only 2017"
+}

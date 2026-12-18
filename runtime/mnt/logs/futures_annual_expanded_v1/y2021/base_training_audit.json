@@ -1,0 +1,11 @@
+{
+  "kind": "base",
+  "rows": 19357710,
+  "rows2017": 2663528,
+  "cap_removed": true,
+  "features": 37,
+  "max_label_end": 26823779,
+  "training_label_end_before": "2021-01-01",
+  "symbol_count": 51,
+  "row_keys_sha256": "0f96bf1ce394f3af32205af7681daef868be97b8cda1cfbc3661583cd4cdd8b2"
+}

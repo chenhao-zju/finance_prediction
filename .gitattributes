@@ -1,0 +1,5 @@
+runtime/** -text
+*.npz binary
+*.pt binary
+*.cbm binary
+*.gz binary

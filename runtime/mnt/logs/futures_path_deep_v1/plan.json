@@ -1,0 +1,28 @@
+{
+  "folds": [
+    2016,
+    2017
+  ],
+  "methods": [
+    "zero",
+    "relative"
+  ],
+  "epoch_grid": [
+    4,
+    8
+  ],
+  "seed": 17,
+  "batch_seed": "913+year",
+  "batch": 2048,
+  "model": "both arms official TabM8,86 inputs,128x2,no dropout, identical initial parameters",
+  "placebo": "normalize86 inputs using same mature training scalers; zero all40 new channels in control, preserve all46 original channels",
+  "target": "all mature raw returns*1000 member MSE; no target clipping or row subsampling",
+  "optimizer": "AdamWlr.0005wd.001 all parameters,gradientclip5",
+  "blend": "fixed.5 new forecast +.5 audited46-input base at4 epochs, float64 thenfloat32; same blend rule for both arms",
+  "selection": "best2016 blended IC at4/8 separately for each arm; freeze epochs before2017",
+  "futility": "relative blend must exceed zero-channel blend by>=.003 and exceed legacy base on2016",
+  "later_gate": "positive relative-vs-zero blend gain in both years,mean>=.003,and relative blend not below legacy base; verify final two-seed ensemble before annual replay",
+  "interpretation": "test complete 40 close-path geometry channels, not full Alpha158 replication",
+  "source_sha256": "5748691451d0e6189a95f5de5ffaeb76c40c3fab09350fc6f1e0cff8d37d7f54",
+  "scope": "historical development only; no target-year scores"
+}

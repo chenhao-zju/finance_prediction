@@ -1,0 +1,144 @@
+"""History-only decision and locked monthly calibration. No information from a later month."""
+import pairfilter_live as upstream
+from tape import *
+from ampfit_run import INPUT as PATHS
+from synchronous_dev import read,save,restore,CACHE,DEPOT
+from signals import verify_cache
+from synchronous_core import emit
+from value_issue import dump,readbook
+from span_live import compressed
+from independent_sum import independent
+import ampfit_dev as dev
+OUT=Path('/tmp/dec16_ampfit_replay')
+PIN='e5613c8876e10b79c9124906540c0a9cdc3e3f12dad452ad7e2f011f9c465fc2'
+INPUT=upstream.INPUT
+EXTRA=upstream.EXTRA
+choice=get(ROOT/'ampfit_validation.json')
+INDEX=list(dev.GROUPS['asymmetry']);N=len(INDEX)
+def code():
+    files=['ampfit_'+i for i in ['live.py','extend.py','preflight.py','preflight.json','run.py','dev.py','validation.json','initial.npz']]
+    files+=list(choice['modules'])+['tickcells_dev.py','pairfilter_history.py','pairfilter_history.json']
+    return {**upstream.code(),**{f:sha(ROOT/f) for f in files}}
+def policy():
+    assert choice['code']==sha(ROOT/'ampfit_dev.py') and choice['archive']==sha(ROOT/'pairfilter_history.json')
+    assert all(sha(ROOT/n)==v for n,v in choice['modules'].items())
+    assert choice['approved']==[146] and N==6
+    entry=choice['report']['2017']['tested']['146']
+    assert entry['rule']==list(dev.GRID[146])==['asymmetry',0,.3,'mix',1.]
+    assert entry['min_omit']>0 and entry['min_period']>0 and entry['interval'][0]>0 and entry['wins']>=6 and entry['total']>=dev.LEVEL
+    return entry['rule']
+def params(book,m):
+    _,window,r,_,_=policy()
+    assert book and all(q['m']<m and q['last']<start(m) for q in book)
+    g=sum(q['gram'] for q in book[-window:]);assert g.shape==(N,N+1)
+    a=g[:,:N];w=np.linalg.solve(a+r*np.diag(a.diagonal().clip(1.e-16)),g[:,N])
+    assert np.isfinite(w).all()
+    return w
+def initial():
+    f=ROOT/'ampfit_initial.npz';assert sha(f)==get(ROOT/'ampfit_preflight.json')['init']
+    book=readbook(f)
+    assert [q['m'] for q in book]==['2017-%02d'%i for i in range(1,13)]
+    return book
+def predict(k,p,x,w):
+    return emit(p,x,w)
+def current(chain,cache,m,book,source=INPUT,liq=DEPOT,extra=EXTRA,paths=None,tail=None):
+    g=get(chain/(m+'.json'));assert g['m']==m and max(g['model'],g['maturity'])<start(m)
+    a=read(chain/(m+'.npz'),g['lock']);k=a['key'];p=a['prediction']
+    spec=get(chain/'policy.json');assert spec['source']==sha(source/'ready.json') and spec['liquidity']==sha(liq/'manifest.json')
+    assert spec['extra']==sha(extra/'ready.json')
+    cat,_=verify_cache(cache);man=get(liq/'manifest.json')
+    assert man['script']==sha(ROOT/'liquidity.py') and man['cache']==sha(cache/'catalog.json')
+    f=cache/(m+'.npz');l=liq/(m+'.npy')
+    assert sha(f)==cat['files'][m]['sha'] and sha(l)==man['files'][m]
+    u=np.load(l);n=len(k)
+    with np.load(f) as z:
+        assert len(u)==len(z['k']);np.testing.assert_array_equal(z['k'][-n:],k)
+        c=z['c'][-n:]
+    paths=PATHS if paths is None else paths
+    b=get(paths/'ready.json')
+    assert b['cache']==sha(cache/'catalog.json') and b['cutoffs'][m]<start(m)
+    assert b['script']==sha(ROOT/'ampfit_run.py') and b['selection']==sha(ROOT/'ampfit_validation.json')
+    a=read(paths/(m+'.npz'),b['files'][m])
+    np.testing.assert_array_equal(a['key'],k)
+    x=a['a'];assert x.shape==(len(k),N) and np.isfinite(x).all()
+    if tail is not None:assert tail['m']==m and tail['key'][-1]//64<k[0]//64
+    return dict(key=k,close=c,x=x,p=p)
+def settle(t,m):
+    assert t['m']<m and t['key'][-1]//64<start(m)
+    k=t['key'];c=t['close'];p=t['p'];x=t['x']
+    ix,ys,_,last=dev.target(k,c,p,start(m))
+    a=x[ix].astype(float)
+    gram=a.T@np.column_stack([a,ys[:,1]])
+    assert np.isfinite(gram).all()
+    return dict(m=t['m'],last=last,gram=gram)
+def audit(d):
+    s=get(d/'seal.json');conf=get(d/'policy.json');prev=sha(d/'policy.json')
+    assert conf['code']==code() and conf['rule']==list(policy()) and s['graph']==conf['graph']
+    for m in conf['months']:
+        f=d/(m+'.json');q=get(f)
+        assert q['m']==m and q['prev']==prev and max(q['maturity'],q['model'])<start(m)
+        assert q['lock']==sha(d/(m+'.npz'))
+        prev=sha(f)
+    assert prev==s['last'] and q['end']==s['end']
+    for v in ['state','tail']:assert sha(d/(v+'.npz'))==s[v]
+    return s
+def issue(d,chain=upstream.OUT/'ledger',cache=CACHE,history=None,source=INPUT,liq=DEPOT,extra=EXTRA,paths=None):
+    assert get(ROOT/'ampfit_preflight.json')['source']==sha(Path(__file__))
+    s=upstream.audit(chain);conf=get(chain/'policy.json');pin=sha(chain/'seal.json')
+    ready=get(source/'ready.json')
+    assert list(ready['files'])==conf['months'] and ready['tail']==sha(source/'parity.npz')
+    assert get(chain/'policy.json')['source']==sha(source/'ready.json')
+    assert ready['previous']==(None if history is None else get(history/'policy.json')['source'])
+    v=get(extra/'ready.json')
+    assert list(v['files'])==conf['months'] and v['tail']==sha(extra/'context.npz')
+    assert v['previous']==(None if history is None else get(history/'policy.json')['extra'])
+    paths=PATHS if paths is None else paths
+    net=get(paths/'ready.json')
+    assert list(net['files'])==conf['months'] and net['tail']==sha(paths/'context.npz')
+    assert net['previous']==(None if history is None else get(history/'policy.json')['amplitude'])
+    assert net['cutoffs']==v['cutoffs'] and net['source']==v['source']
+    parent=None;tail=None;last=-1
+    if history is None:
+        assert pin==PIN and len(conf['months'])==38
+        book=initial()
+    else:
+        old=audit(history);assert old['graph']==conf['parent']
+        parent=sha(history/'seal.json');last=old['end'];book=readbook(history/'state.npz');tail=restore(history/'tail.npz')
+    d.mkdir(parents=True,exist_ok=False)
+    order=conf['months']
+    prev=lock(d/'policy.json',dict(code=code(),rule=policy(),months=order,amplitude=sha(paths/'ready.json'),extra=sha(extra/'ready.json'),source=sha(source/'ready.json'),liquidity=sha(liq/'manifest.json'),primary='issued',parent=parent,graph=pin,base=s['base']))
+    for m in order:
+        if tail is not None:
+            assert tail['m']<=m
+            if tail['m']<m:book.append(settle(tail,m));tail=None
+        w=params(book,m);g=get(chain/(m+'.json'))
+        a=current(chain,cache,m,book,source,liq,extra,paths,tail);k=a['key']
+        lim=max(g['model'],g['maturity'],ready['cut'],v['cutoffs'][m]);assert lim<start(m) and k[0]//64>last and len(k)==g['rows']
+        issued=predict(k,a['p'],a['x'],w);assert np.isfinite(issued).all()
+        digest=compressed(d/(m+'.npz'),key=k,prediction=issued,w=w)
+        last=int(k[-1]//64)
+        prev=lock(d/(m+'.json'),dict(m=m,prev=prev,lock=digest,model=int(lim),maturity=int(max(q['last'] for q in book)),rows=len(k),
+            previous=[q['m'] for q in book],end=last,input=sha(chain/(m+'.json')),coeff=w.tolist(),features=hashlib.sha256(a['x'].tobytes()).hexdigest()))
+        if tail is not None:
+            np.testing.assert_array_equal(tail['w'],w)
+            a={n:np.concatenate((tail[n],u)) for n,u in a.items()}
+        tail=dict(a,w=w,m=m)
+        print('locked',m,len(k),prev[:10],flush=True)
+    lock(d/'seal.json',dict(last=prev,end=last,base=s['base'],graph=pin,
+         state=dump(d/'state.npz',book),tail=save(d/'tail.npz',**tail)))
+    audit(d);print('sealed',sha(d/'seal.json'),flush=True)
+def export(out,cache,synthetic=False):
+    d=out/'ledger';s=audit(d);conf=get(d/'policy.json')
+    arrays=[restore(d/(m+'.npz')) for m in conf['months']]
+    k,p=[np.concatenate([x[name] for x in arrays]) for name in ['key','prediction']]
+    assert (np.diff(k)>0).all() and np.isfinite(p).all() and k[-1]//64==s['end']
+    path=out/'predictions.npz'
+    compressed(path,timestamp_minute=k//64,symbol_id=(k%64).astype('u1'),symbols=get(cache/'catalog.json')['names'],prediction=p)
+    with np.load(path) as f:np.testing.assert_array_equal(p,f['prediction'])
+    lock(out/'receipt.json',dict(rows=len(k),first=int(k[0]//64),end=s['end'],seal=sha(d/'seal.json'),graph=s['graph'],
+      parent=conf['parent'],synthetic=synthetic,digest=sha(path),prediction_sha=hashlib.sha256(p.tobytes()).hexdigest()))
+if __name__=='__main__':
+    assert __debug__
+    issue(OUT/'ledger')
+    export(OUT,CACHE)
+

@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "folds": [
+      2016,
+      2017
+    ],
+    "kinds": [
+      "base",
+      "peer_delay1"
+    ],
+    "config": {
+      "iterations": 600,
+      "depth": 8,
+      "learning_rate": 0.03,
+      "loss_function": "RMSE",
+      "task_type": "CPU",
+      "thread_count": 6,
+      "random_seed": 17,
+      "l2_leaf_reg": 10,
+      "border_count": 64,
+      "bootstrap_type": "Bernoulli",
+      "subsample": 0.66,
+      "random_strength": 1.0,
+      "allow_writing_files": true,
+      "verbose": 100
+    },
+    "train_start": "2013-01-01",
+    "stride": 1,
+    "max_rows": null,
+    "selection": "peer tree blend must improve both historical folds and mean>=.003 vs best same-CPU base blend or frozen GPU-tree/peer blend",
+    "blend": "fixed .5 tree + .5 peerMLP in original return units",
+    "label_policy": "original labels; training label end before cutoff; validation label end before next year",
+    "no_post2017_labels_read": true,
+    "limitation": "reused development; CPU/GPU tree implementations differ"
+  },
+  "provenance": {
+    "rows": 7210741,
+    "max_label_end": 24718500,
+    "train_key_sha256": "f33e43c5cc63e36b0cbed9e72bcd3de8afab26315716d46a09c699fce6ec50d2",
+    "validation_rows": 3133153,
+    "columns": 37,
+    "year": 2017,
+    "kind": "base"
+  },
+  "sha256": "f2bc2730d8bc550f967fc796cb49d85ac3e53e2457bd21f39e29ff65144089f7",
+  "seconds": 315.7988612651825
+}

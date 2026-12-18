@@ -1,0 +1,493 @@
+{
+  "plan": {
+    "folds": [
+      2016,
+      2017
+    ],
+    "source_data_manifest_sha256": "d9a3541494a1c4e96dbd2eb6c5c8a109c515e318946ca8fccef822482110966f",
+    "source_data_audit_sha256": "64f847fa1d6e07f1ffedfc942c91e25dcc8d71a14791005d3e701a30faf28e2d",
+    "source_model_audit_sha256": "f8b1b5b011ab510c34f4f04edc813730e8a75d59bc8ed74b1f7d4e80b5df6c80",
+    "data_root": "/tmp/futures_tabpack_quantile_v1",
+    "original_data_root": "/tmp/futures_tabpack_development_v1",
+    "transform": "sklearn QuantileTransformer,n_quantiles1000,outputnormal,subsample1e9; fit all mature traininginputrows plus independentGaussian1e-5fitnoise,PCG64seed0; transform clean inputs",
+    "scope": "apply official inputnormalization recipe to existing46 normalized/clipped/imputed canonicalinputs; not a fullpaperHPO or rawfeature preprocessing reproduction; all labels,keys,validity and controlpredictions byteidentical",
+    "source": "https://github.com/yandex-research/tabpack/blob/88b11b028417d57163604cff7b93f8643e49842f/examples/tabpack.py",
+    "numpy": "1.26.4",
+    "sklearn": "1.6.1",
+    "source_sha256": "f3244f442fef772edfcdfa19473a1a9b90a351a44a18eb2befaccf6d4caecfce"
+  },
+  "years": {
+    "2016": {
+      "train_rows": 4583172,
+      "query_rows": 3081424,
+      "max_train_label_end": 24192900,
+      "training_keys_sha256": "a59b500aea8cb3d49b715816dca21a5b17f9ef38c8c86070a4f2c5f803d9510f",
+      "symbols": [
+        "A",
+        "AG",
+        "AL",
+        "AP",
+        "AU",
+        "B",
+        "BU",
+        "C",
+        "CF",
+        "CJ",
+        "CS",
+        "CU",
+        "CY",
+        "EB",
+        "EG",
+        "FB",
+        "FG",
+        "FU",
+        "HC",
+        "I",
+        "J",
+        "JD",
+        "JM",
+        "L",
+        "M",
+        "MA",
+        "NI",
+        "NR",
+        "OI",
+        "P",
+        "PB",
+        "PG",
+        "PP",
+        "RB",
+        "RM",
+        "RR",
+        "RU",
+        "SA",
+        "SC",
+        "SF",
+        "SM",
+        "SN",
+        "SP",
+        "SR",
+        "SS",
+        "TA",
+        "UR",
+        "V",
+        "Y",
+        "ZC",
+        "ZN"
+      ],
+      "files": {
+        "mean": {
+          "shape": [
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "a6b81a38ba1f622f45fe1c1d66a3232801a5469b0d87b9a40da5bcb9206584dd"
+        },
+        "std": {
+          "shape": [
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "0cf9be8591ab936f9decd01d850cdc7cb6e93e34c65967b26675e8eb09483e99"
+        },
+        "train_x": {
+          "shape": [
+            4583172,
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "dbf12930270eb8c33f3b64c0a3d6ccceb4d9866df6a34503a317c7ba00beba8a"
+        },
+        "train_y": {
+          "shape": [
+            4583172
+          ],
+          "dtype": "float32",
+          "sha256": "6f92f5402608ee08afc7920ba15b67c86123f856b2a71668f097116e18b98313"
+        },
+        "train_t": {
+          "shape": [
+            4583172
+          ],
+          "dtype": "int64",
+          "sha256": "4e5581a88ef5d703b0d40cd8418e39c2e18713a3424c06b81a6045a91bff3dcd"
+        },
+        "train_sid": {
+          "shape": [
+            4583172
+          ],
+          "dtype": "int64",
+          "sha256": "959827a411ff03b9931dac1e29b414269652b527644ed75080128882dce013c9"
+        },
+        "train_end": {
+          "shape": [
+            4583172
+          ],
+          "dtype": "int64",
+          "sha256": "e1b3d53f83516d7726b6426eeb3120a19d22758d9c7daa6067582856a1062840"
+        },
+        "train_close_valid": {
+          "shape": [
+            4583172
+          ],
+          "dtype": "bool",
+          "sha256": "d42e7165bcaec5f7036a49d581c2271c7afcc7645e580796f59743463bbb8319"
+        },
+        "query_x": {
+          "shape": [
+            3081424,
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "f618a7c1bf20c7a43978e5322d4eca870531e256e185549522ba12f8d7c9fd5b"
+        },
+        "query_y": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "float32",
+          "sha256": "7af8323b3a287dd25a15ba94394d9ef46cdadeb743db0422a43b181ca7dc2562"
+        },
+        "query_t": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "int64",
+          "sha256": "37b49970a2f8f85b5621c17649b89e17ea129ba54cba4e2dc1b76f932ef5d70e"
+        },
+        "query_sid": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "int64",
+          "sha256": "a1c0b05ef426a519b34b768d3877ea49bec46691815f697b2475968f86b27bd8"
+        },
+        "query_end": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "int64",
+          "sha256": "e55e45db541093af49229329fa336118177c0a65eab2e718ee2b5dc7231b3783"
+        },
+        "query_close_valid": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "bool",
+          "sha256": "cacd898b6359102bde45afd92ab72b1505fd9afc4aa862c50a53ba5a51c85c28"
+        },
+        "tabm_two_seed_e04": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "float32",
+          "sha256": "dd3823bfc631a8146017ca70f3761370c9f79c1d7b587af7ebd614008ccd865a"
+        },
+        "tabm_two_seed_e08": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "float32",
+          "sha256": "2d6f9f3b9168a2a5508989d367dd1f9f5e556935cb66724d811c106eef18a1bf"
+        },
+        "native_global8": {
+          "shape": [
+            3081424
+          ],
+          "dtype": "float32",
+          "sha256": "a609356ef6291e35acfd7b3e28bde11e3b1e9194f994d115f3bbb8cee12c7b98"
+        }
+      },
+      "controls": {
+        "tabm_two_seed_e04": {
+          "epoch": 4,
+          "metrics": {
+            "n": 2627569,
+            "ic": 0.08351883117059926,
+            "mse": 2.0581614222295436e-05,
+            "r2": 0.004849721055500411,
+            "zero_fraction": 0.0,
+            "aa": 0.9126443843994491,
+            "yy": 54.343321803287395,
+            "ay": 0.5881773436113346
+          },
+          "path": "/mnt/logs/futures_early_stop_replication_v1/2016/e04.npz",
+          "source_sha256": "7f814454a61fd70e4ae219b2db69cf658e7541b0ddeab4deb5968108f4a3e7b9"
+        },
+        "tabm_two_seed_e08": {
+          "epoch": 8,
+          "metrics": {
+            "n": 2627569,
+            "ic": 0.07245682731785934,
+            "mse": 2.079641453272862e-05,
+            "r2": -0.005536179026786936,
+            "zero_fraction": 0.0,
+            "aa": 1.6890624311920748,
+            "yy": 54.343321803287395,
+            "ay": 0.6941850485653125
+          },
+          "path": "/mnt/logs/futures_early_stop_replication_v1/2016/e08.npz",
+          "source_sha256": "c9b40e245aad9f947f7fcdf213bdbea1a7dde060308d89e0b80a00ee7c80f682"
+        },
+        "native_global8": {
+          "metrics": {
+            "n": 2627569,
+            "ic": 0.0808851142558411,
+            "mse": 2.0721123716934226e-05,
+            "r2": -0.0018957611503997995,
+            "zero_fraction": 0.0,
+            "aa": 1.6213387581646816,
+            "yy": 54.343321803287395,
+            "ay": 0.7592391188346589
+          },
+          "path": "/mnt/logs/futures_tabm_official_v1/2016/plain.npz",
+          "source_sha256": "f903c81ba3d1899961c7a78ec39a2e69b4f1d5b34f46c8fc5c6b7a80c60b7121"
+        }
+      },
+      "quantile_normalizer": {
+        "sha256": "5725fc2a21fe6f838996509d3e4104f33d1ecf4608cba917e92f51f3a1ebb2e3",
+        "fit_rows": 4583172,
+        "features": 46,
+        "fit_noise_std": 1e-05,
+        "fit_noise_generator": "numpy default_rng0 PCG64",
+        "query_rows_used_to_fit": 0
+      }
+    },
+    "2017": {
+      "train_rows": 7210741,
+      "query_rows": 3133153,
+      "max_train_label_end": 24718500,
+      "training_keys_sha256": "f33e43c5cc63e36b0cbed9e72bcd3de8afab26315716d46a09c699fce6ec50d2",
+      "symbols": [
+        "A",
+        "AG",
+        "AL",
+        "AP",
+        "AU",
+        "B",
+        "BU",
+        "C",
+        "CF",
+        "CJ",
+        "CS",
+        "CU",
+        "CY",
+        "EB",
+        "EG",
+        "FB",
+        "FG",
+        "FU",
+        "HC",
+        "I",
+        "J",
+        "JD",
+        "JM",
+        "L",
+        "M",
+        "MA",
+        "NI",
+        "NR",
+        "OI",
+        "P",
+        "PB",
+        "PG",
+        "PP",
+        "RB",
+        "RM",
+        "RR",
+        "RU",
+        "SA",
+        "SC",
+        "SF",
+        "SM",
+        "SN",
+        "SP",
+        "SR",
+        "SS",
+        "TA",
+        "UR",
+        "V",
+        "Y",
+        "ZC",
+        "ZN"
+      ],
+      "files": {
+        "mean": {
+          "shape": [
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "1d6c4ec3c21bfe7c61c93366f5d686c610487d6a2c0590076cdfc9058975e77d"
+        },
+        "std": {
+          "shape": [
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "d0b51334ec36db22ec4630e2e3c38f740e9f099867eeecab598ebdf0f5ef737b"
+        },
+        "train_x": {
+          "shape": [
+            7210741,
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "eedf7a158e4fb2cea2d16cee46feb0bec0280f5db1ffd5e2f5a98a9012633322"
+        },
+        "train_y": {
+          "shape": [
+            7210741
+          ],
+          "dtype": "float32",
+          "sha256": "422fee1ca5e4b4bc83b7e1ef4d2fd33f134297005a4a7d73b150a4c0f37a8660"
+        },
+        "train_t": {
+          "shape": [
+            7210741
+          ],
+          "dtype": "int64",
+          "sha256": "f4df87c7086f4a6f5032b5b8127401b17090a604304f748f5318c6c8d5980b39"
+        },
+        "train_sid": {
+          "shape": [
+            7210741
+          ],
+          "dtype": "int64",
+          "sha256": "f470142b78d24eb3ef5e004e041cbd35f2f03206419fa685a06d38bfd157c40b"
+        },
+        "train_end": {
+          "shape": [
+            7210741
+          ],
+          "dtype": "int64",
+          "sha256": "9aaa402111742b626c2963a0925838d9411a6c5e077da5aecaa3058d2b6d6157"
+        },
+        "train_close_valid": {
+          "shape": [
+            7210741
+          ],
+          "dtype": "bool",
+          "sha256": "7388c6b003394319602a31907acdc060c6b823dec11370b63df1b52e9ab8a18b"
+        },
+        "query_x": {
+          "shape": [
+            3133153,
+            46
+          ],
+          "dtype": "float32",
+          "sha256": "cc479b990a39d9cfb052956ccd7d375461da9316a2c6440be3db88567211ab99"
+        },
+        "query_y": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "float32",
+          "sha256": "79e6a8c0ee58987654cb4745dabb0d7d4fa8327ebf483e07115d2d4ed460ac53"
+        },
+        "query_t": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "int64",
+          "sha256": "2c3c67e13923d934fab9f24b36258beb65581582e616692db10907aa27d3e50a"
+        },
+        "query_sid": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "int64",
+          "sha256": "149fe58e4675b8cafc53be1098426d23c4faa00f621b89fb9c66d4d4d5abc459"
+        },
+        "query_end": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "int64",
+          "sha256": "7604567832999ebb788abba86c4c476b5a9b7489114b871d05ba858b27f9fc16"
+        },
+        "query_close_valid": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "bool",
+          "sha256": "51f8b926524a43c1bec2708d099ce56030f5871251eaa0e4e1b85e9b111684ee"
+        },
+        "tabm_two_seed_e04": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "float32",
+          "sha256": "5bbcbf8e351227b7924ee6f47dee7d26d25d86e3a747a71e3a34c83c80f2c85a"
+        },
+        "tabm_two_seed_e08": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "float32",
+          "sha256": "82592439d0ab8d0cc5c6a61586b24ab83c163029826db5aa54079bdb64a199c0"
+        },
+        "native_global8": {
+          "shape": [
+            3133153
+          ],
+          "dtype": "float32",
+          "sha256": "2f0d3fa0f1b86bae36bdbc417bd1a649772e882aec1a9aaee535d50b8b6ac242"
+        }
+      },
+      "controls": {
+        "tabm_two_seed_e04": {
+          "epoch": 4,
+          "metrics": {
+            "n": 2663528,
+            "ic": 0.10358686512827822,
+            "mse": 1.4610126959963958e-05,
+            "r2": 0.009883185507860603,
+            "zero_fraction": 0.0,
+            "aa": 0.6365846326638013,
+            "yy": 39.31432328426334,
+            "ay": 0.5182128377534324
+          },
+          "path": "/mnt/logs/futures_early_stop_replication_v1/2017/e04.npz",
+          "source_sha256": "c0b8bf3ab69bc3c2c4a06adb97a9fb306f7aa36c4546aa3c97e1dafe2f2a2384"
+        },
+        "tabm_two_seed_e08": {
+          "epoch": 8,
+          "metrics": {
+            "n": 2663528,
+            "ic": 0.10422601859369915,
+            "mse": 1.462295703834354e-05,
+            "r2": 0.009013701185808798,
+            "zero_fraction": 0.0,
+            "aa": 0.8123627950090792,
+            "yy": 39.31432328426334,
+            "ay": 0.5890152824229621
+          },
+          "path": "/mnt/logs/futures_early_stop_replication_v1/2017/e08.npz",
+          "source_sha256": "497530a7adc74781dc3e060840606faddbb50424538990b559e37a62936fe91a"
+        },
+        "native_global8": {
+          "metrics": {
+            "n": 2663528,
+            "ic": 0.106734205892425,
+            "mse": 1.461460521187329e-05,
+            "r2": 0.009579697897717954,
+            "zero_fraction": 0.0,
+            "aa": 0.8355959566605189,
+            "yy": 39.31432328426334,
+            "ay": 0.6117545250760107
+          },
+          "path": "/mnt/logs/futures_tabm_official_v1/2017/plain.npz",
+          "source_sha256": "aff87a4696576ef8defae43c3f75679fdca6b28b5fa3fc8a681371f7a892409c"
+        }
+      },
+      "quantile_normalizer": {
+        "sha256": "1edb6115aba68f01a4acfbe8a75e679fa99969f96095fe2fa3cccde0b9d6b109",
+        "fit_rows": 7210741,
+        "features": 46,
+        "fit_noise_std": 1e-05,
+        "fit_noise_generator": "numpy default_rng0 PCG64",
+        "query_rows_used_to_fit": 0
+      }
+    }
+  }
+}

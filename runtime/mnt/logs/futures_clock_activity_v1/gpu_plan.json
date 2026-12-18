@@ -1,0 +1,28 @@
+{
+  "folds": [
+    2016,
+    2017
+  ],
+  "seeds": [
+    17
+  ],
+  "epochs": [
+    8
+  ],
+  "columns": [
+    "vol_clock_z",
+    "range_clock_z",
+    "oi_clock_z",
+    "return_clock_z",
+    "vol_clock_log_difference",
+    "clock_n",
+    "reversal_volume_clock",
+    "ret_volume_clock",
+    "oi_return_clock",
+    "session_open_gap_scaled",
+    "session_return_scaled"
+  ],
+  "feature_manifest_sha": "f2f9600c50278a768ecd2be6709d70a47cebe2c77a1c7de6ffe62d2e27651c23",
+  "screen_sha": "32a8998be0f51926860de3b12454fdd017d5a1a0240e7cb5aaeca22bf16c5d0c",
+  "criterion": "both paired historical deltas positive before considering later years"
+}

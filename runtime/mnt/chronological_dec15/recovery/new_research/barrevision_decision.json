@@ -1,0 +1,56 @@
+{
+  "script": "8ddf18c3afc74bb3e6054ed777b65bacd3bd476b92c3a0383bdf4ffc92299478",
+  "validator": "9bafc34a6647648fc0ac23ce2d3fed39ad9401292b333c59c015d1f338da9d71",
+  "archive": "84acfe270717e12e9c2b5f2865a29845cf65495efebba0754d9b7064b89fa637",
+  "source": "b0eac50b1635cf0544bc060f9473cf5621300e0a28cd080902c65865e02a80cd",
+  "evidence": {
+    "barrevision": {
+      "entries": 1,
+      "nominated": 1,
+      "passing": [
+        1,
+        1
+      ],
+      "approved": [
+        0
+      ],
+      "tested": {
+        "0": {
+          "rule": [
+            "diff",
+            0,
+            3.0,
+            "mix",
+            15
+          ],
+          "wins": 10,
+          "min_omit": 9.53908432850259e-05,
+          "minimum": 4.010990735793529e-05,
+          "gain": 0.000767540862574162,
+          "lower": 0.0002641661709118816,
+          "upper": 0.0012856322832871525,
+          "failed": [],
+          "early": 0.0009558325392831774
+        }
+      },
+      "leader": "0",
+      "hash": "1ab3b0d57dbbadfb9abdd6167f2fa8a162dcf93624e3fbb83b933bb3f7283b8e"
+    }
+  },
+  "approved": [
+    [
+      "barrevision",
+      0
+    ]
+  ],
+  "selection": "Only eligible candidates, then best worst half year, omitted month and lower confidence bound.",
+  "family": "barrevision",
+  "choice": 0,
+  "rule": [
+    "diff",
+    0,
+    3.0,
+    "mix",
+    15
+  ]
+}

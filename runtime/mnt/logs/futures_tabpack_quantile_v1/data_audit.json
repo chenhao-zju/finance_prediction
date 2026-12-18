@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": {
+    "2016": {
+      "all1000_quantiles_rebuilt": true,
+      "all_transformed_rows_reconstructed": true,
+      "all_noninput_files_byteidentical": true,
+      "train_rows": 4583172,
+      "query_rows": 3081424,
+      "actual_train_label_end": 24192900
+    },
+    "2017": {
+      "all1000_quantiles_rebuilt": true,
+      "all_transformed_rows_reconstructed": true,
+      "all_noninput_files_byteidentical": true,
+      "train_rows": 7210741,
+      "query_rows": 3133153,
+      "actual_train_label_end": 24718500
+    }
+  },
+  "scalar_feature_checks": 188416,
+  "max_scalar_difference": 0.0,
+  "manifest_sha256": "a64b3649b276034fcce1cd411e86032f5088dc6cc16eb2d9562ce9617c59ebbc",
+  "source_sha256": "db6424f2a8a60b90aaa3bb32fff41bc696034cf71c1c4357f9ee4c5b9bea5b38",
+  "scope": "train-only inputnormalization data proof; original rawlabels and keys unchanged; no modelscore"
+}

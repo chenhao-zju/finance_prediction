@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "checks": {
+    "2016": {
+      "plain_e04": {
+        "metrics": {
+          "n": 2627569,
+          "aa": 1.4887420601850656,
+          "ay": 0.7262797391808318,
+          "yy": 54.34332180328584,
+          "ic": 0.0807460170152153
+        },
+        "canonical_query_rows": 3081424,
+        "cpu_member_forward_rows": 8192,
+        "max_raw_return_forward_difference": 1.862645149230957e-09
+      },
+      "plain_e08": {
+        "metrics": {
+          "n": 2627569,
+          "aa": 2.011642767580645,
+          "ay": 0.7536935728989401,
+          "yy": 54.34332180328584,
+          "ic": 0.07208523040626703
+        },
+        "canonical_query_rows": 3081424,
+        "cpu_member_forward_rows": 8192,
+        "max_raw_return_forward_difference": 3.725290298461914e-09
+      },
+      "cosine_e04": {
+        "metrics": {
+          "n": 2627569,
+          "aa": 1.9272998699691424,
+          "ay": 0.7480552792301323,
+          "yy": 54.34332180328584,
+          "ic": 0.07309471133454952
+        },
+        "canonical_query_rows": 3081424,
+        "cpu_member_forward_rows": 8192,
+        "max_raw_return_forward_difference": 9.557697921991348e-08
+      },
+      "cosine_e08": {
+        "metrics": {
+          "n": 2627569,
+          "aa": 2.521852413850782,
+          "ay": 0.7711955229852063,
+          "yy": 54.34332180328584,
+          "ic": 0.06587666052761176
+        },
+        "canonical_query_rows": 3081424,
+        "cpu_member_forward_rows": 8192,
+        "max_raw_return_forward_difference": 6.658956408500671e-08
+      }
+    }
+  },
+  "financial_first_step_checks": {
+    "2016_plain": {
+      "all8_member_financial_losses_recomputed": true,
+      "independent_per_member_clip_verified": true,
+      "all_clipped_gradients_checked": true,
+      "pack_update_checked_against8_individual_pytorch_adamw": true,
+      "max_update_difference": 1.4901161193847656e-08
+    },
+    "2016_cosine": {
+      "all8_member_financial_losses_recomputed": true,
+      "independent_per_member_clip_verified": true,
+      "all_clipped_gradients_checked": true,
+      "pack_update_checked_against8_individual_pytorch_adamw": true,
+      "max_update_difference": 7.450580596923828e-09
+    }
+  },
+  "gains": {
+    "2016": -0.0027728141553860497
+  },
+  "first_seed_gate_passed": false,
+  "training_runtime": "2.7.1+cu126",
+  "declared_minimum_torch_satisfied": true,
+  "supported_runtime_replay_required": false,
+  "second_seed_required_before_target": true,
+  "eligible_for_target": false,
+  "goal_met": false,
+  "source_sha256": "fe6d44942ea0b0249d7508b13146a8098dc15afe4a01ad7e1f9e7afbecc37f30"
+}

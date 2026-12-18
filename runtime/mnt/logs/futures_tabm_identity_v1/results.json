@@ -1,0 +1,86 @@
+{
+  "2016": {
+    "shared": {
+      "metrics": {
+        "n": 2627569,
+        "ic": 0.07210397228914135,
+        "mse": 2.0789372365154292e-05,
+        "r2": -0.005195680222852994,
+        "zero_fraction": 0.0,
+        "aa": 1.64612257761351,
+        "yy": 54.343321803286756,
+        "ay": 0.6819670123816143
+      },
+      "audit": {
+        "train_rows": 4583172,
+        "validation_rows": 3081424,
+        "max_train_label_end": 24192900,
+        "training_keys_sha256": "a59b500aea8cb3d49b715816dca21a5b17f9ef38c8c86070a4f2c5f803d9510f"
+      },
+      "sha256": "55c551374c45635400f87ffaa09ab3f44286017a72406ad682dda41674da101b",
+      "validation_unknown_rows": 0
+    },
+    "identity": {
+      "metrics": {
+        "n": 2627569,
+        "ic": 0.07147304168084521,
+        "mse": 2.0899913121341734e-05,
+        "r2": -0.010540482781415506,
+        "zero_fraction": 0.0,
+        "aa": 2.099525671409403,
+        "yy": 54.343321803286756,
+        "ay": 0.7634418271821961
+      },
+      "audit": {
+        "train_rows": 4583172,
+        "validation_rows": 3081424,
+        "max_train_label_end": 24192900,
+        "training_keys_sha256": "a59b500aea8cb3d49b715816dca21a5b17f9ef38c8c86070a4f2c5f803d9510f"
+      },
+      "sha256": "58a908dc235af8c43ab78ba6da33148c6e99ff0b38cbaa0b168a8b0f48a67d20",
+      "validation_unknown_rows": 0
+    }
+  },
+  "2017": {
+    "shared": {
+      "metrics": {
+        "n": 2663528,
+        "ic": 0.10136374648059847,
+        "mse": 1.4636328035264637e-05,
+        "r2": 0.008107559239567297,
+        "zero_fraction": 0.0,
+        "aa": 0.823340599411194,
+        "yy": 39.3143232842627,
+        "ay": 0.5766971722804143
+      },
+      "audit": {
+        "train_rows": 7210741,
+        "validation_rows": 3133153,
+        "max_train_label_end": 24718500,
+        "training_keys_sha256": "f33e43c5cc63e36b0cbed9e72bcd3de8afab26315716d46a09c699fce6ec50d2"
+      },
+      "sha256": "6929761c7844271a9622e041b04f629f1cb883305064f47870762265ef068064",
+      "validation_unknown_rows": 19046
+    },
+    "identity": {
+      "metrics": {
+        "n": 2663528,
+        "ic": 0.10040342884147159,
+        "mse": 1.466339666762334e-05,
+        "r2": 0.006273139311725351,
+        "zero_fraction": 0.0,
+        "aa": 1.0030358430292465,
+        "yy": 39.3143232842627,
+        "ay": 0.6304957639848897
+      },
+      "audit": {
+        "train_rows": 7210741,
+        "validation_rows": 3133153,
+        "max_train_label_end": 24718500,
+        "training_keys_sha256": "f33e43c5cc63e36b0cbed9e72bcd3de8afab26315716d46a09c699fce6ec50d2"
+      },
+      "sha256": "e48bfb1bb6e2e828b85ad36bc59c2a3ab02af4f8601bf7a2a090451c4e0bfee6",
+      "validation_unknown_rows": 19046
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "history": {
+    "2018-01": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25242660
+    },
+    "2018-02": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25290719
+    },
+    "2018-03": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25331039
+    },
+    "2018-04": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25374389
+    },
+    "2018-05": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25414020
+    },
+    "2018-06": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25463519
+    },
+    "2018-07": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25505430
+    },
+    "2018-08": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25551359
+    },
+    "2018-09": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25595999
+    },
+    "2018-10": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25635780
+    },
+    "2018-11": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25683839
+    },
+    "2018-12": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25727039
+    },
+    "2019-01": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25766820
+    },
+    "2019-02": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25816319
+    },
+    "2019-03": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25856639
+    },
+    "2019-04": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25898550
+    },
+    "2019-05": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25943940
+    },
+    "2019-06": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 25989119
+    },
+    "2019-07": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26029589
+    },
+    "2019-08": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26076959
+    },
+    "2019-09": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26120310
+    },
+    "2019-10": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26164260
+    },
+    "2019-11": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26209439
+    },
+    "2019-12": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26251350
+    },
+    "2020-01": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26296740
+    },
+    "2020-02": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26329860
+    },
+    "2020-03": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26381700
+    },
+    "2020-04": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26427780
+    },
+    "2020-05": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26470980
+    },
+    "2020-06": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26513429
+    },
+    "2020-07": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26559359
+    },
+    "2020-08": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26603999
+    },
+    "2020-09": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26648639
+    },
+    "2020-10": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26691299
+    },
+    "2020-11": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26735189
+    },
+    "2020-12": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26779679
+    },
+    "2021-01": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26823779
+    },
+    "2021-02": {
+      "err": 0.0,
+      "exact_stages": 24,
+      "latest": 26866229
+    }
+  },
+  "state": "5ebb1c1add7b1140f50be5d9b2a8c39675da41863ba7341ef9b89103d3bf5ccd"
+}

@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "checks": {
+    "2016": {
+      "original": {
+        "metrics": {
+          "n": 2627569,
+          "aa": 1.5204708443483197,
+          "ay": 0.7486874964174695,
+          "yy": 54.34332180328584,
+          "ic": 0.08236419173945128
+        },
+        "member_forward_rows": 8192
+      },
+      "quantile": {
+        "metrics": {
+          "n": 2627569,
+          "aa": 1.369743064277753,
+          "ay": 0.7763026467571491,
+          "yy": 54.34332180328584,
+          "ic": 0.0899784320602812
+        },
+        "member_forward_rows": 8192
+      }
+    },
+    "2017": {
+      "original": {
+        "metrics": {
+          "n": 2663528,
+          "aa": 0.8845514641202223,
+          "ay": 0.6110404304136704,
+          "yy": 39.314323284262045,
+          "ic": 0.10361747185776145
+        },
+        "member_forward_rows": 8192
+      },
+      "quantile": {
+        "metrics": {
+          "n": 2663528,
+          "aa": 0.8399251842533372,
+          "ay": 0.6161954592368595,
+          "yy": 39.314323284262045,
+          "ic": 0.10723160088592094
+        },
+        "member_forward_rows": 8192
+      }
+    }
+  },
+  "financial_first_step_checks": {
+    "2016_original": {
+      "all8_member_financial_losses_recomputed": true,
+      "independent_per_member_clip_verified": true,
+      "all_clipped_gradients_checked": true,
+      "pack_update_checked_against8_individual_pytorch_adamw": true,
+      "max_update_difference": 1.4901161193847656e-08
+    },
+    "2016_quantile": {
+      "all8_member_financial_losses_recomputed": true,
+      "independent_per_member_clip_verified": true,
+      "all_clipped_gradients_checked": true,
+      "pack_update_checked_against8_individual_pytorch_adamw": true,
+      "max_update_difference": 1.4901161193847656e-08
+    },
+    "2017_original": {
+      "all8_member_financial_losses_recomputed": true,
+      "independent_per_member_clip_verified": true,
+      "all_clipped_gradients_checked": true,
+      "pack_update_checked_against8_individual_pytorch_adamw": true,
+      "max_update_difference": 1.4901161193847656e-08
+    },
+    "2017_quantile": {
+      "all8_member_financial_losses_recomputed": true,
+      "independent_per_member_clip_verified": true,
+      "all_clipped_gradients_checked": true,
+      "pack_update_checked_against8_individual_pytorch_adamw": true,
+      "max_update_difference": 1.4901161193847656e-08
+    }
+  },
+  "gains": {
+    "2016": {
+      "seed29": 0.0076142403208299125,
+      "matched": 0.008026881462781646,
+      "strong": 0.00670328928269924
+    },
+    "2017": {
+      "seed29": 0.003614129028159496,
+      "matched": 0.0036749227771973314,
+      "strong": 0.004842346204771267
+    }
+  },
+  "final_two_seed_scheme_gate_passed": true,
+  "goal_met": false,
+  "all_ensembles_and_raw_scores_rebuilt": true,
+  "source_sha256": "99931cbb182e1af9be8d23bec2b29100fd9a07fd0e065a9688f406e87b1f4400"
+}

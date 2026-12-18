@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": {
+    "2016": {
+      "train_rows": 4583172,
+      "query_rows": 3081424,
+      "all_normalized_inputs_rebuilt": true,
+      "all_canonical_keys_labels_rebuilt": true,
+      "max_train_label_end": 24192900
+    },
+    "2017": {
+      "train_rows": 7210741,
+      "query_rows": 3133153,
+      "all_normalized_inputs_rebuilt": true,
+      "all_canonical_keys_labels_rebuilt": true,
+      "max_train_label_end": 24718500
+    }
+  },
+  "manifest_sha256": "d9a3541494a1c4e96dbd2eb6c5c8a109c515e318946ca8fccef822482110966f",
+  "source_sha256": "d97d9bc3c0a204c0ed634961642fa14889dc54cb8e5d0dd95c66445e6c18bb0a",
+  "scope": "pre2018 prepared data only; no model performance claim"
+}

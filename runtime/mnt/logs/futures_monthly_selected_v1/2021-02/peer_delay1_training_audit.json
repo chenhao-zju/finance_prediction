@@ -1,0 +1,11 @@
+{
+  "kind": "peer_delay1",
+  "rows": 19662274,
+  "rows2017": 2663528,
+  "cap_removed": true,
+  "features": 46,
+  "max_label_end": 26866229,
+  "training_label_end_before": "2021-02-01",
+  "symbol_count": 51,
+  "row_keys_sha256": "46dbcea2d35271984a9a199dcb265b50ba1092b67cc45c05f950c3c2c046766b"
+}

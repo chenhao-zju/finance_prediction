@@ -1,0 +1,26 @@
+{
+  "code": "2a2accccf777e088c259979c6c4e1e068cfb0e4e72d977e9ba48da9794c1446c",
+  "decisions": {
+    "lagbar": "ffd38b193987f8c51435a6a0f01208789f7e3ab68b98c88bf3427ed483d8b344",
+    "rangepeer": "708afc2b25f158fd42755d2425f7714503e85ae291163ae6d591414b23f41284"
+  },
+  "development": {
+    "lagbar": [
+      7.701141963703528e-06,
+      5.4775404881329814e-05,
+      0.0002118166461976042
+    ],
+    "rangepeer": [
+      0.000810151506149423,
+      0.0008057013211922731,
+      0.0005730520131347616
+    ]
+  },
+  "order": [
+    "weaker half",
+    "worst omission",
+    "block lower bound"
+  ],
+  "primary": "rangepeer",
+  "upstream": "db4654126e57fab76e34e638bccd8cfa4269831eb194d57cfe9d5c2ff156602d"
+}

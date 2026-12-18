@@ -1,0 +1,192 @@
+{
+  "2016": {
+    "zero_e04": {
+      "metrics": {
+        "n": 2627569,
+        "ic": 0.07773776175041551,
+        "mse": 2.061140003099893e-05,
+        "r2": 0.003409534901038347,
+        "zero_fraction": 0.0,
+        "aa": 0.9047172655145289,
+        "yy": 54.34332180328856,
+        "ay": 0.5450816503742375
+      },
+      "blend_metrics": {
+        "n": 2627569,
+        "ic": 0.07865014777296948,
+        "mse": 2.0604774159036943e-05,
+        "r2": 0.003729905220878571,
+        "zero_fraction": 0.0,
+        "aa": 0.8928359788608131,
+        "yy": 54.34332180328856,
+        "ay": 0.5478459749300224
+      },
+      "legacy_metrics": {
+        "n": 2627569,
+        "ic": 0.07871085945150098,
+        "mse": 2.060557851636774e-05,
+        "r2": 0.003691013401535881,
+        "zero_fraction": 0.0,
+        "aa": 0.9004781313065868,
+        "yy": 54.34332180328856,
+        "ay": 0.5506102989592645
+      },
+      "legacy_reference": {
+        "prediction": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.npz",
+        "checkpoint": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.pt",
+        "sha256": "149234f75d2b3c8a69bb6d376125a50f98b52c37af98ffae3b70c6f73878b91b",
+        "producer": "/mnt/logs/futures_tabm_capacity_v1"
+      },
+      "method": "zero",
+      "epoch": 4,
+      "audit": {
+        "train_rows": 4583172,
+        "validation_rows": 3081424,
+        "max_train_label_end": 24192900,
+        "training_keys_sha256": "a59b500aea8cb3d49b715816dca21a5b17f9ef38c8c86070a4f2c5f803d9510f"
+      },
+      "sha256": "9ed59bdfd385aec06f10646d6b7fa92449fc2d11a68a186d86263d286aa58c84"
+    },
+    "zero_e08": {
+      "metrics": {
+        "n": 2627569,
+        "ic": 0.07281795759604565,
+        "mse": 2.077102051653603e-05,
+        "r2": -0.004308342277682842,
+        "zero_fraction": 0.0,
+        "aa": 1.5860333054369744,
+        "yy": 54.34332180328856,
+        "ay": 0.6760327505543335
+      },
+      "blend_metrics": {
+        "n": 2627569,
+        "ic": 0.07746073969634554,
+        "mse": 2.0654190182681953e-05,
+        "r2": 0.0013405702939129904,
+        "zero_fraction": 0.0,
+        "aa": 1.1536310898517446,
+        "yy": 54.34332180328856,
+        "ay": 0.6133215245090549
+      },
+      "legacy_metrics": {
+        "n": 2627569,
+        "ic": 0.07871085945150098,
+        "mse": 2.060557851636774e-05,
+        "r2": 0.003691013401535881,
+        "zero_fraction": 0.0,
+        "aa": 0.9004781313065868,
+        "yy": 54.34332180328856,
+        "ay": 0.5506102989592645
+      },
+      "legacy_reference": {
+        "prediction": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.npz",
+        "checkpoint": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.pt",
+        "sha256": "149234f75d2b3c8a69bb6d376125a50f98b52c37af98ffae3b70c6f73878b91b",
+        "producer": "/mnt/logs/futures_tabm_capacity_v1"
+      },
+      "method": "zero",
+      "epoch": 8,
+      "audit": {
+        "train_rows": 4583172,
+        "validation_rows": 3081424,
+        "max_train_label_end": 24192900,
+        "training_keys_sha256": "a59b500aea8cb3d49b715816dca21a5b17f9ef38c8c86070a4f2c5f803d9510f"
+      },
+      "sha256": "18c22a80a397cefe0aef7761ee1a0905f44cf1b8b0ed78d36ecf4208ce7ee640"
+    },
+    "relative_e04": {
+      "metrics": {
+        "n": 2627569,
+        "ic": 0.07603486108643098,
+        "mse": 2.0626879430112082e-05,
+        "r2": 0.0026610839691062482,
+        "zero_fraction": 0.0,
+        "aa": 0.9449749029747296,
+        "yy": 54.34332180328856,
+        "ay": 0.5448738744801741
+      },
+      "blend_metrics": {
+        "n": 2627569,
+        "ic": 0.07848876524411143,
+        "mse": 2.0606122604401457e-05,
+        "r2": 0.0036647059723576847,
+        "zero_fraction": 0.0,
+        "aa": 0.8961713370552581,
+        "yy": 54.34332180328856,
+        "ay": 0.5477420874082436
+      },
+      "legacy_metrics": {
+        "n": 2627569,
+        "ic": 0.07871085945150098,
+        "mse": 2.060557851636774e-05,
+        "r2": 0.003691013401535881,
+        "zero_fraction": 0.0,
+        "aa": 0.9004781313065868,
+        "yy": 54.34332180328856,
+        "ay": 0.5506102989592645
+      },
+      "legacy_reference": {
+        "prediction": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.npz",
+        "checkpoint": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.pt",
+        "sha256": "149234f75d2b3c8a69bb6d376125a50f98b52c37af98ffae3b70c6f73878b91b",
+        "producer": "/mnt/logs/futures_tabm_capacity_v1"
+      },
+      "method": "relative",
+      "epoch": 4,
+      "audit": {
+        "train_rows": 4583172,
+        "validation_rows": 3081424,
+        "max_train_label_end": 24192900,
+        "training_keys_sha256": "a59b500aea8cb3d49b715816dca21a5b17f9ef38c8c86070a4f2c5f803d9510f"
+      },
+      "sha256": "474202ed1d9218776ad3b328b99a93310f46d99fadda8d141ca448fd10b234e4"
+    },
+    "relative_e08": {
+      "metrics": {
+        "n": 2627569,
+        "ic": 0.0719612199688843,
+        "mse": 2.084161601211344e-05,
+        "r2": -0.007721734752991205,
+        "zero_fraction": 0.0,
+        "aa": 1.870509693822243,
+        "yy": 54.34332180328856,
+        "ay": 0.7255236768875457
+      },
+      "blend_metrics": {
+        "n": 2627569,
+        "ic": 0.07740931938097606,
+        "mse": 2.0672129443481837e-05,
+        "r2": 0.00047318155577780185,
+        "zero_fraction": 0.0,
+        "aa": 1.250258662540674,
+        "yy": 54.34332180328856,
+        "ay": 0.6380669880731622
+      },
+      "legacy_metrics": {
+        "n": 2627569,
+        "ic": 0.07871085945150098,
+        "mse": 2.060557851636774e-05,
+        "r2": 0.003691013401535881,
+        "zero_fraction": 0.0,
+        "aa": 0.9004781313065868,
+        "yy": 54.34332180328856,
+        "ay": 0.5506102989592645
+      },
+      "legacy_reference": {
+        "prediction": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.npz",
+        "checkpoint": "/mnt/logs/futures_tabm_capacity_v1/2016/control8_e04.pt",
+        "sha256": "149234f75d2b3c8a69bb6d376125a50f98b52c37af98ffae3b70c6f73878b91b",
+        "producer": "/mnt/logs/futures_tabm_capacity_v1"
+      },
+      "method": "relative",
+      "epoch": 8,
+      "audit": {
+        "train_rows": 4583172,
+        "validation_rows": 3081424,
+        "max_train_label_end": 24192900,
+        "training_keys_sha256": "a59b500aea8cb3d49b715816dca21a5b17f9ef38c8c86070a4f2c5f803d9510f"
+      },
+      "sha256": "1c7c6d02c837bf39ffe4d9357987fc7998ae9ef9393fe944d698abbccd527ca2"
+    }
+  }
+}

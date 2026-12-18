@@ -1,0 +1,27 @@
+{
+  "folds": [
+    2016,
+    2017
+  ],
+  "methods": [
+    "shared",
+    "identity"
+  ],
+  "epochs": 8,
+  "batch": 2048,
+  "seed": 17,
+  "width": 128,
+  "depth": 2,
+  "members": 8,
+  "lr": 0.0005,
+  "weight_decay": 0.001,
+  "input": "46 original/opening/turnover inputs, plus optional product one-hot identity",
+  "fallback": "52nd category trained by masking 5% of historical rows, seed 913; unseen products map to it",
+  "batch_order": "independent CUDA generator seed 913+year, same permutations across variants",
+  "primary_gate": "identity improves IC in both development years, mean gain >=.003",
+  "loss": "raw return *1000 MSE averaged across individual members; retain all finite outcomes",
+  "source_sha256": "34c44414bd0605d1b65176840e7cbcc8210eaec5d7ddb44de0885e37f964eb93",
+  "compatibility_sha256": "5da04e3fabefbaa96d64798772b9372af71bbc5f658840d1de05f898b64b7a2b",
+  "input_sha256": "a41f16c398245aa4d91e0e38d3c77b45af8c1d604d5932582b03dd2033c0911d",
+  "assessment": "historical research after many earlier experiments; not a fresh blind test"
+}

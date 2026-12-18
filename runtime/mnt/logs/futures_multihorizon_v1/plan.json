@@ -1,0 +1,22 @@
+{
+  "folds": [
+    2016,
+    2017
+  ],
+  "horizons": [
+    5,
+    15,
+    30
+  ],
+  "seed": 17,
+  "epochs": 8,
+  "auxiliary_coefficients": [
+    0.0,
+    0.5
+  ],
+  "features": "opening and turnover proxies",
+  "training_rows": "same for all objectives; original 30-row outcome known before cutoff",
+  "reference": "https://doi.org/10.1016/j.ijforecast.2024.02.001",
+  "feature_manifest_sha": "a41f16c398245aa4d91e0e38d3c77b45af8c1d604d5932582b03dd2033c0911d",
+  "labels_sha": "9d60841c62f23cee5b329950d9747c208b9fd7b5982c6888b3bd6309c8112f87"
+}

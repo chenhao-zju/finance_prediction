@@ -1,0 +1,47 @@
+{
+  "folds": [
+    2016,
+    2017
+  ],
+  "methods": [
+    "plain",
+    "cosine"
+  ],
+  "seed": 17,
+  "pack_size": 8,
+  "epochs": [
+    4,
+    8
+  ],
+  "batch": 2048,
+  "learning_rates": [
+    0.0003,
+    0.001,
+    0.0003,
+    0.001,
+    0.0003,
+    0.001,
+    0.0003,
+    0.001
+  ],
+  "weight_decay": 0.001,
+  "per_member_gradient_clip": 5,
+  "model": "unmodified official lowlevel TabPack,8independent MLPs,128x2,dropout0,ReLU; plain vs8dimcosine embeddings with scales.01/.1/1/10 eachpairedwithtwo rates",
+  "loss": "sum of per-member mean raw-return*1000 MSE, independent full-row permutation per member; every mature row exactlyonce/member/epoch",
+  "prediction": "fixed equal mean8member raw-return forecasts,float64 arithmetic thenfloat32; currentinvalidClose0; all original observations retained",
+  "batching": "privateCUDA generators913+year+10000*member; same reset for both configurations; different architecture parameter draws, not pure embedding-only attribution",
+  "control": "previous independentlyaudited two-seedTabM4/8 ensemble, select control epoch by2016only; additionalnative globalRNG8 reference",
+  "selection": "best4/8 per candidate on2016, freeze candidatefamily and both candidate epochs before2017; never per-year winner switching",
+  "gate": "chosen2016candidate gain>=.003 against best2016two-seedTabM and>=native;2017gain>0,meantwofoldgain>=.003,and>=nativebothyears; secondseed required beforetargetyears; supportedruntime directly used here",
+  "runtime": "2.7.1+cu126",
+  "declared_minimum_torch_satisfied": true,
+  "runtime_scope": "supported2.7.1CUDA12.6 build, unmodified officialsource, same fixedfinancial protocol as preliminary2.5compatibilitypilot; software requirement compliance, no performance-driven configuration change",
+  "paper_scope": "fixedsmall pack task adaptation; not canonical64configuration/on-the-flygreedy ensemble or fullpaperHPO reproduction",
+  "source_sha256": "169058ad03b568566760367c51c69181947420f780b87bcd3247e68321605b9b",
+  "model_library_sha256": "ff706c8d8ba0883fcb5b58bb3195e6b2d4e3da935ea2e9371dbc751e4c9a4538",
+  "data_manifest_sha256": "d9a3541494a1c4e96dbd2eb6c5c8a109c515e318946ca8fccef822482110966f",
+  "data_audit_sha256": "64f847fa1d6e07f1ffedfc942c91e25dcc8d71a14791005d3e701a30faf28e2d",
+  "upstream_manifest_sha256": "ca5c294f3640eefd9cc733f8b9819853e292abe0b1a868f72555c4be1565223b",
+  "cpu_smoke_sha256": "6fe9ce1867fcf69575e78412a777df2af4b65bd98c940a06e829d7dfd1c2d301",
+  "gpu_smoke_sha256": "08b2c14dffe398e8b73a8abd0c82eed65e5408952da43846bb163f91641aa156"
+}

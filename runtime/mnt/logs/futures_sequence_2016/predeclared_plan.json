@@ -1,0 +1,17 @@
+{
+  "train_end_exclusive": "2016-01-01",
+  "validation_end_exclusive": "2017-01-01",
+  "train_max_rows": 2000000,
+  "training_seed": 17,
+  "learning_rate": 0.0005,
+  "batch": 2048,
+  "epochs": 8,
+  "sequence_length": 32,
+  "candidate_models": [
+    "matched_mlp",
+    "gru32"
+  ],
+  "rule": "all original valid 2016 labels pooled; train before2016; retrospective stability fold; no 2018+ access",
+  "target_ic": 0.9,
+  "interpretation": "retrospective 2016 stability fold of v4 recipe; no claim of untouched confirmatory validation"
+}

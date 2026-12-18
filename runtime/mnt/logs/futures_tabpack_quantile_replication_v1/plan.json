@@ -1,0 +1,35 @@
+{
+  "folds": [
+    2016,
+    2017
+  ],
+  "family": "plain",
+  "seed": 29,
+  "batch_seed": "942+year+10000*member",
+  "original_epochs": 4,
+  "quantile_epochs": 4,
+  "pack_size": 8,
+  "learning_rates": [
+    0.0003,
+    0.001,
+    0.0003,
+    0.001,
+    0.0003,
+    0.001,
+    0.0003,
+    0.001
+  ],
+  "batch": 2048,
+  "weight_decay": 0.001,
+  "member_gradient_clip": 5,
+  "training": "all mature original labels,rawreturn*1000 memberMSEsum; sameinitialstate andprivatefullpermutations between raw/Q variants; fixed frozenfamily andepochs, no newselection",
+  "scheme": "equal mean of seed17/29 forecasts for each inputkind,float64 thenfloat32,all original queries",
+  "gate": "seed29Q-v-raw gainspositivebothfolds; two-seedQ-v-two-seedraw andQ-v-strongTabM gainspositiveboth,mean>=.003each,also>=nativeglobal8both; no targetyears beforefullaudit",
+  "first_fold_futility": "stop ifseed29matchedgain<=0 orfinalensemblegainagainstmatched/strong<=0 orbelow nativeglobal8",
+  "scope": "historicalpre2018 only; original targetdata not touched",
+  "source_sha256": "ed05f5735674527123160d98907e8b5258315aa2b88b9f328dd25552c9ffdee5",
+  "parent_plan_sha256": "893851c23d1885410242b83cdda64e812adef1c0343fbd692a36976854052169",
+  "parent_selection_sha256": "7ccd8c3161c326bd7bd44ee5ce76ea699576e453b82ea99881994ca7f9c04776",
+  "parent_source_sha256": "861c7632823166d6275fd4f10195e782d0dfc86b9b5629087e2baaeb97f8527e",
+  "model_library_sha256": "ff706c8d8ba0883fcb5b58bb3195e6b2d4e3da935ea2e9371dbc751e4c9a4538"
+}

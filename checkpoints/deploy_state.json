@@ -1,0 +1,19 @@
+{
+  "latest": 26866229,
+  "cut": 26868960,
+  "sha": "c9ee35867cb0b691f180c6294f421f2add8f55f3571f16b39c9236af175cb3e2",
+  "config": [
+    "decor",
+    false,
+    0.3,
+    0.12
+  ],
+  "names": [
+    "qmean",
+    "events",
+    "price",
+    "raw_earned",
+    "raw_geometry",
+    "relative"
+  ]
+}
