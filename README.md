@@ -1,6 +1,6 @@
 # China commodity futures | 30-minute return forecasts
 
-[简体中文](README.zh-CN.md) · [Results](results/metrics.json) · [Training verification](results/retrain.json)
+[简体中文](README.zh-CN.md) · [Results](results/metrics.json) · [Training verification](results/retrain.json) · [Online learning and paired ablation](docs/online-learning.md)
 
 **Pooled IC 0.08447410** on 51 continuous contracts. The published run covers 2018-01-02 08:59 through **2021-02-02 02:29**, the last supplied minute. The 2021 result is partial. To evaluate later dates, supply the additional bars in the same price convention. No later real-market score is claimed.
 
@@ -16,10 +16,14 @@
 
 Across 38 calendar months, mean IC was 0.09068807 and population standard deviation was 0.02700310. Their ratio was **3.35843**. The final month contains only a small part of February.
 
+## Core method · Monthly online learning with delayed labels
+
+Holding dated annual and quarterly signals constant, freezing monthly state at the start of January 2018 gives **0.07751940** pooled IC. Updating monthly gives **0.08447410**, a difference of **+0.00695470**. Of 38 months, 31 improved, six declined and the first tied. Partial 2021 fell by 0.00044978. This retrospective ablation does not estimate trading returns or guarantee a future gain. See the [method and annual results](docs/online-learning.md).
+
 ## Choose a workflow
 
 1. **Verify the reported score** with the published predictions and original CSVs on CPU.
-2. **Extend 2021** with the frozen upstream networks, rolling state through January 2021 and the three trained residual checkpoints. No training is required.
+2. **Extend 2021** with paired monthly updates and a frozen control. Both use the same pretrained networks and January 2021 state.
 3. **Refit the final network** from pre-2018 bars, archived out-of-sample teacher forecasts and historical graph statistics. The upstream models are held fixed.
 
 ## Input contract
@@ -57,13 +61,13 @@ Use Linux x86-64, Docker, a CUDA-capable NVIDIA GPU with a compatible driver, an
 export BARS=/absolute/path/to/cumulative_csv
 docker build -t finance-prediction:replay .
 ./run.sh test "$BARS" ./runs --start 2021-01-01 --end 2021-12-31 --out /runs/year2021
-./run.sh test "$BARS" ./runs --start 2021-02-02T02:30 --end 2021-12-31 --out /runs/extension
-./run.sh predict "$BARS" ./runs --start 2021-03-01 --end 2021-03-31 --out /runs/march.npz
+./run.sh test "$BARS" ./runs --mode compare --start 2021-02-02T02:30 --end 2021-12-31 --out /runs/extension
+./run.sh predict "$BARS" ./runs --mode online --start 2021-03-01 --end 2021-03-31 --out /runs/march.npz
 ```
 
-The first command after the build combines archived January forecasts with raw inference from February onward. The second isolates timestamps beyond the original data. The third emits predictions without scoring. Supply an earlier end date if that is all you have. Always inspect the actual first and last output times. Missing calendar dates are never synthesized. For the combined benchmark, use <code>--start 2018-01-01</code> with the new end date.
+The first test retains the default `--mode frozen`. **Use the second command with `--mode compare` for new data.** It writes separate predictions and metrics under `frozen/` and `online/`, plus `ledger.json` and `comparison.json`. The third exports online predictions only. For standalone online evaluation use `test` with `--mode online`. Choose a fresh output directory each time.
 
-The default uses full history and processes one calendar month per batch. Each batch rereads the cumulative files. For a faster smoke test add <code>--warmup 5000</code>. That limits short-window inputs while retaining full histories for clock and cycle features. Use the default for final evaluation. Before February 2021, prediction uses the dated output archive. After January, parameters and graph estimates remain frozen while observed bar features advance. No new labels enter inference.
+Both arms start February 2021 with the same state. Only the online arm settles matured labels at month end. March is the first possible divergence. Supply cumulative files including all of February even for a later start. Both arms share archived predictions before February. Inspect actual endpoints and use full default warm-up for reporting. Reserve `--warmup 5000` for smoke tests. To check the separate 38-month historical ablation on CPU run `python scripts/ablation.py --raw "$BARS"`. Omit `--raw` to reproduce only the aggregate statistics.
 
 ## 3. Train and check the residual network
 

@@ -1,0 +1,108 @@
+{
+  "february_max_error": 0.0,
+  "synthetic_after_february": true,
+  "scored": false,
+  "ledger": [
+    {
+      "month": "2021-02",
+      "rows": 18239,
+      "arms": {
+        "frozen": {
+          "prediction": "adca5673d5b8cc0bbdb8b47e0c094afd6bd21a41d91d6eef6131e34f45e6ec32",
+          "parameters": "df99a47d9e6fe809504447d54ff7b5489626880f91faa52264a9c87b34b93389"
+        },
+        "online": {
+          "prediction": "adca5673d5b8cc0bbdb8b47e0c094afd6bd21a41d91d6eef6131e34f45e6ec32",
+          "parameters": "df99a47d9e6fe809504447d54ff7b5489626880f91faa52264a9c87b34b93389"
+        }
+      },
+      "keys": "d7c5fa5b9cc103ec591aadc7389e39caab8053f51865dfac455402ecc166a252",
+      "settled": {
+        "next_month": "2021-03",
+        "labels": 15221,
+        "traded_labels": 15113,
+        "last_label": "2021-02-02T02:29"
+      }
+    },
+    {
+      "month": "2021-03",
+      "rows": 18239,
+      "arms": {
+        "frozen": {
+          "prediction": "adca5673d5b8cc0bbdb8b47e0c094afd6bd21a41d91d6eef6131e34f45e6ec32",
+          "parameters": "df99a47d9e6fe809504447d54ff7b5489626880f91faa52264a9c87b34b93389"
+        },
+        "online": {
+          "prediction": "bdb50a13dd206aa591c3abcefe858fa196d8128a360197fedccb6598b1441251",
+          "parameters": "23a3b537458256e32f24b8d0cb1ec1efac069dec14e1eecb31590fb1484d0a97"
+        }
+      },
+      "keys": "848b8683882ee4808ffce34f97d1fde08a0a25da5d74cfbf125e4a8ee911e32c",
+      "settled": {
+        "next_month": "2021-04",
+        "labels": 15221,
+        "traded_labels": 15113,
+        "last_label": "2021-03-02T02:29"
+      }
+    },
+    {
+      "month": "2021-04",
+      "rows": 18239,
+      "arms": {
+        "frozen": {
+          "prediction": "adca5673d5b8cc0bbdb8b47e0c094afd6bd21a41d91d6eef6131e34f45e6ec32",
+          "parameters": "df99a47d9e6fe809504447d54ff7b5489626880f91faa52264a9c87b34b93389"
+        },
+        "online": {
+          "prediction": "07a8233674a9fbca0c177b1df7b0c2a1477fe87d327c8a7c397161d2620ec46b",
+          "parameters": "bbc7dfe3f36c33c184d1d076b51978d4f3befef5ee1472ddeadc60635cca3fa2"
+        }
+      },
+      "keys": "8abf8b49a73bf7671799ca22f9c8af6b1ceccebad7b690ba22b19b66221bb3f7"
+    }
+  ],
+  "raw_csv_smoke": {
+    "warmup": 5000,
+    "synthetic_march_rows_supplied": 4,
+    "synthetic_march_rows_requested": 3,
+    "synthetic_labels_scored": 0,
+    "ledger": [
+      {
+        "month": "2021-02",
+        "rows": 18239,
+        "arms": {
+          "frozen": {
+            "prediction": "6eceedb919d538a12390d12910e5ac33abf2c3032713ccb99787cf0d7467c691",
+            "parameters": "df99a47d9e6fe809504447d54ff7b5489626880f91faa52264a9c87b34b93389"
+          },
+          "online": {
+            "prediction": "6eceedb919d538a12390d12910e5ac33abf2c3032713ccb99787cf0d7467c691",
+            "parameters": "df99a47d9e6fe809504447d54ff7b5489626880f91faa52264a9c87b34b93389"
+          }
+        },
+        "keys": "d7c5fa5b9cc103ec591aadc7389e39caab8053f51865dfac455402ecc166a252",
+        "settled": {
+          "next_month": "2021-03",
+          "labels": 15221,
+          "traded_labels": 15113,
+          "last_label": "2021-02-02T02:29"
+        }
+      },
+      {
+        "month": "2021-03",
+        "rows": 3,
+        "arms": {
+          "frozen": {
+            "prediction": "14da49b35728b3819a707d69b6b26cdafb4f8dc118fdbe133317d3ad10ca0014",
+            "parameters": "df99a47d9e6fe809504447d54ff7b5489626880f91faa52264a9c87b34b93389"
+          },
+          "online": {
+            "prediction": "9233b0c819ab8cc4af44f18c36ccbcc7d76a0a26d07b4ff7f39a400884e7512e",
+            "parameters": "990deaa6799b54054a865da5a8d30b247ce67be0e24c243986f00e716a81586b"
+          }
+        },
+        "keys": "b94ec54d9f9e27dcce93d3d32ff93c59b82894991c1dcd9ccbfcad0cb56996ce"
+      }
+    ]
+  }
+}

@@ -1,10 +1,10 @@
-"""Lock forecasts, check every raw key, then score once. No training or selection."""
+"""Lock forecasts, check every raw key, then score once. No test-score selection."""
 
 import argparse, json, math
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from predict import bounds, options, generate, NAMES, sha, LAST
+from predict import bounds, options, generate, NAMES, sha, minute
 
 
 def targets(times, close):
@@ -77,7 +77,7 @@ def plot(months, file):
     file.write_text("\n".join(svg + ["</svg>"]))
 
 
-def score(path, raw, lo, hi):
+def score(path, raw, lo, hi, paired=None):
     before = sha(path)
     with np.load(path, allow_pickle=False) as z:
         if z["symbols"].tolist() != NAMES:
@@ -95,26 +95,36 @@ def score(path, raw, lo, hi):
         and lo <= t[0] <= t[-1] < hi
     ):
         raise ValueError("Invalid rows or date bounds")
-    y = np.full(len(t), np.nan)
-    counts = {}
-    boundary = missing = 0
-    for i, name in enumerate(NAMES):
-        d = pd.read_csv(
-            raw / (name + ".csv"),
-            usecols=["Time", "Close"],
-            float_precision="round_trip",
-        )
-        tm = d.Time.str[:16].to_numpy("datetime64[m]").astype("i8")
-        mask = (tm >= lo) & (tm < hi)
-        index = np.flatnonzero(sid == i)
-        if not np.array_equal(t[index], tm[mask]):
-            raise ValueError(
-                f"Coverage mismatch for {name}. Every raw minute needs one prediction."
+    if paired:
+        if not (np.array_equal(t, paired["t"]) and np.array_equal(sid, paired["sid"])):
+            raise ValueError("Both arms must use identical keys")
+        y, counts = paired["y"], paired["counts"]
+        boundary, missing = paired["boundary"], paired["missing"]
+    else:
+        y = np.full(len(t), np.nan)
+        counts = {}
+        boundary = missing = 0
+        for i, name in enumerate(NAMES):
+            d = pd.read_csv(
+                raw / (name + ".csv"),
+                usecols=["Time", "Close"],
+                float_precision="round_trip",
             )
-        y[index], b, m = targets(tm[mask], d.Close.to_numpy(float)[mask])
-        counts[name] = len(index)
-        boundary += b
-        missing += m
+            tm = d.Time.str[:16].to_numpy("datetime64[m]").astype("i8")
+            mask = (tm >= lo) & (tm < hi)
+            index = np.flatnonzero(sid == i)
+            if not np.array_equal(t[index], tm[mask]):
+                raise ValueError(
+                    f"Coverage mismatch for {name}. Every raw minute needs one prediction."
+                )
+            y[index], b, m = targets(tm[mask], d.Close.to_numpy(float)[mask])
+            counts[name] = len(index)
+            boundary += b
+            missing += m
+        if paired is not None:
+            paired.update(
+                t=t, sid=sid, y=y, counts=counts, boundary=boundary, missing=missing
+            )
     if sha(path) != before:
         raise ValueError("Forecasts changed during scoring")
 
@@ -135,6 +145,11 @@ def score(path, raw, lo, hi):
     )
     return dict(
         sha256=before,
+        first=str(np.datetime64(int(t[0]), "m")),
+        last=str(np.datetime64(int(t[-1]), "m")),
+        after_first_update=metrics(
+            p[t >= minute("2021-03-01")], y[t >= minute("2021-03-01")]
+        ),
         boundary=boundary,
         missing=missing,
         counts=counts,
@@ -142,9 +157,65 @@ def score(path, raw, lo, hi):
     )
 
 
+def comparison(frozen, online):
+    def delta(a, b):
+        if (a["rows"], a["valid"]) != (b["rows"], b["valid"]):
+            raise ValueError("Unmatched evaluation sets")
+        inc = None if a["ic"] is None or b["ic"] is None else b["ic"] - a["ic"]
+        return dict(
+            rows=a["rows"],
+            valid=a["valid"],
+            frozen=a["ic"],
+            online=b["ic"],
+            delta_ic=inc,
+        )
+
+    left, right = frozen["results"], online["results"]
+    result = dict(
+        first=online["first"],
+        last=online["last"],
+        pooled=delta(left["pooled"], right["pooled"]),
+        after_first_update=delta(
+            frozen["after_first_update"], online["after_first_update"]
+        ),
+    )
+    for period in ["year", "month"]:
+        result[period] = {
+            m: delta(a, right[period][m]) for m, a in left[period].items()
+        }
+    wins = [
+        x["delta_ic"]
+        for m, x in result["month"].items()
+        if m >= "2021-03" and x["delta_ic"] is not None
+    ]
+    result.update(months_after_update=len(wins), improved=sum(v > 0 for v in wins))
+    return result
+
+
+def compare(args, lo, hi):
+    paths = generate(args, paired=True)
+    shared = {}
+    reports = {}
+    for n, path in paths.items():
+        report = score(path, args.raw, lo, hi, shared)
+        report.update(start=args.start, end=args.end, mode=n)
+        reports[n] = report
+        (path.parent / "metrics.json").write_text(
+            json.dumps(report, indent=2, allow_nan=False)
+        )
+        plot(report["results"]["month"], path.parent / "monthly_ic.svg")
+    diff = comparison(**reports)
+    (args.out / "comparison.json").write_text(
+        json.dumps(diff, indent=2, allow_nan=False)
+    )
+    print("Paired IC", diff["pooled"], "after first update", diff["after_first_update"])
+    if not diff["months_after_update"]:
+        print("No scorable March 2021 or later observations. Online effect unmeasured.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    options(parser)
+    options(parser, testing=True)
     parser.add_argument("--out", type=Path, required=True, help="New directory")
     parser.add_argument(
         "--predictions", type=Path, help="Only score this previously issued file"
@@ -153,10 +224,18 @@ def main():
     lo, hi = bounds(args.start, args.end)
     if not args.raw:
         parser.error("--raw is required for scoring")
+    if args.mode != "frozen" and (
+        args.archive or args.predictions or hi <= minute("2021-02-01")
+    ):
+        parser.error(
+            "Use --mode online/compare with raw data from February 2021 onward"
+        )
     if args.predictions and (args.head or args.archive):
         parser.error("Use a single prediction source")
     directory = args.out
     directory.mkdir(parents=True, exist_ok=False)
+    if args.mode == "compare":
+        return compare(args, lo, hi)
     f = args.predictions
     if not f:
         args.out = directory / "predictions.npz"
@@ -166,6 +245,7 @@ def main():
     report.update(
         start=args.start,
         end=args.end,
+        mode=args.mode if not args.predictions and not args.archive else None,
         first_source=(
             "saved"
             if args.predictions

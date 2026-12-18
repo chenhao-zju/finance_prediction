@@ -1,4 +1,4 @@
-"""Export a historical interval or predict new minutes with the frozen January state."""
+"""Export a historical interval or predict new minutes with frozen or delayed-label monthly updates."""
 
 import argparse, hashlib, json, os, subprocess, sys, tempfile
 from pathlib import Path
@@ -76,48 +76,69 @@ def environment(head, warmup):
     return env
 
 
-def live(raw, lo, hi, head, scratch, warmup):
+def live(raw, lo, hi, head, scratch, warmup, mode, chunks):
+    """One feature pass per month, shared by the two independent arms."""
     if not MODEL.is_dir():
-        raise RuntimeError(
-            "Frozen runtime is not mounted. Use the supplied Docker image."
-        )
+        raise RuntimeError("Runtime is not mounted. Use the supplied Docker image.")
     if not raw:
         raise ValueError("--raw is required for new minutes")
     raw = raw.resolve()
     for name in NAMES:
         if not (raw / (name + ".csv")).is_file():
             raise FileNotFoundError(name + ".csv")
-    env = environment(head, warmup)
-    month = np.datetime64(int(lo), "m").astype("datetime64[M]")
-    while minute(month) < hi:
-        start = minute(month)
-        stop = min(hi, minute(month + 1))
-        with tempfile.TemporaryDirectory(dir=scratch) as tmp:
-            front = Path(tmp).resolve() / "features.npz"
-            result = front.with_name("issued.npz")
+    with tempfile.TemporaryDirectory(dir=scratch) as tmp:
+        folder = Path(tmp).resolve()
+        subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-u",
+                str(HERE / "raw_tail.py"),
+                str(raw),
+                str(lo),
+                str(hi),
+                str(folder),
+                mode,
+            ],
+            cwd=MODEL,
+            env=environment(head, warmup),
+            check=True,
+        )
+        ledger = json.loads((folder / "ledger.json").read_text())
+        for row in ledger:
+            m = row["month"]
+            k = np.load(folder / (m + "-keys.npy"), allow_pickle=False)
+            if hashlib.sha256(k.tobytes()).hexdigest() != row["keys"]:
+                raise ValueError("Key digest mismatch")
+            keep = (k // 64 >= lo) & (k // 64 < hi)
+            for arm in chunks:
+                f = folder / (m + "-" + arm + ".npy")
+                if sha(f) != row["arms"][arm]["prediction"]:
+                    raise ValueError("Issued predictions changed before scoring")
+                p = np.load(f, allow_pickle=False)
+                if p.shape != k.shape or not np.isfinite(p).all():
+                    raise ValueError("Invalid monthly predictions")
+                if keep.any():
+                    chunks[arm].append(
+                        (k[keep] // 64, (k[keep] % 64).astype("u1"), p[keep])
+                    )
+        return ledger
 
-            def run(script, *args):
-                subprocess.run(
-                    [sys.executable, "-B", "-u", str(HERE / script), *map(str, args)],
-                    cwd=MODEL,
-                    env=env,
-                    check=True,
-                )
 
-            run("raw_front.py", raw, front, stop, start)
-            if front.exists():
-                run("raw_tail.py", front, start, stop, result)
-                yield read_output(result, lo, stop)
-        month += 1
-
-
-def generate(args):
+def generate(args, paired=False):
     if not __debug__:
         raise RuntimeError("Assertions must stay enabled")
     lo, hi = bounds(args.start, args.end)
-    if args.out.exists():
+    mode = args.mode
+    if mode != "frozen" and (args.archive or hi <= LIVE):
+        raise ValueError("Online learning needs cumulative raw bars from February 2021")
+    if mode == "compare" and not paired:
+        raise ValueError("Use test.py for paired scoring")
+    arms = ["frozen", "online"] if paired else [mode]
+    chunks = {n: [] for n in arms}
+    paths = {n: args.out / n / "predictions.npz" if paired else args.out for n in arms}
+    if any(f.exists() for f in paths.values()):
         raise FileExistsError(args.out)
-    chunks = []
     if args.archive:
         if args.head or hi > LAST + 1 and args.end != "2021-02-02":
             raise ValueError(
@@ -132,32 +153,66 @@ def generate(args):
         f = ROOT / "results/predictions.npz"
         if sha(f) != (ROOT / "results/predictions.sha256").read_text().strip():
             raise ValueError("Archive hash mismatch")
-        chunks.append(read_output(f, lo, cut))
+        prefix = read_output(f, lo, cut)
+        for n in arms:
+            chunks[n].append(prefix)
+    ledger = []
     if not args.archive and hi > LIVE:
-        chunks.extend(
-            live(args.raw, max(lo, LIVE), hi, args.head, args.scratch, args.warmup)
+        ledger = live(
+            args.raw,
+            max(lo, LIVE),
+            hi,
+            args.head,
+            args.scratch,
+            args.warmup,
+            mode,
+            chunks,
         )
-    if not chunks or not sum(len(v[0]) for v in chunks):
-        raise ValueError("No bars for requested dates")
-    t, s, p = map(np.concatenate, zip(*chunks))
-    if not np.all(np.diff(t * 64 + s) > 0):
-        raise ValueError("Unsorted or duplicate keys")
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    with args.out.open("xb") as out:
-        np.savez_compressed(
-            out, timestamp_minute=t, symbol_id=s, symbols=np.array(NAMES), prediction=p
+    for n, parts in chunks.items():
+        if not parts or not sum(len(v[0]) for v in parts):
+            raise ValueError("No bars for requested dates")
+        t, s, p = map(np.concatenate, zip(*parts))
+        if not np.all(np.diff(t * 64 + s) > 0):
+            raise ValueError("Unsorted or duplicate keys")
+        if mode != "frozen" and t[-1] < LIVE:
+            raise ValueError("No post-January data to evaluate")
+        f = paths[n]
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with f.open("xb") as out:
+            np.savez_compressed(
+                out,
+                timestamp_minute=t,
+                symbol_id=s,
+                symbols=np.array(NAMES),
+                prediction=p,
+            )
+        print(
+            "Saved",
+            n,
+            len(t),
+            "forecasts",
+            np.datetime64(int(t[0]), "m"),
+            np.datetime64(int(t[-1]), "m"),
+            sha(f),
         )
-    print(
-        "Saved",
-        len(t),
-        "forecasts",
-        np.datetime64(int(t[0]), "m"),
-        np.datetime64(int(t[-1]), "m"),
-        sha(args.out),
+    if ledger:
+        log = (
+            args.out / "ledger.json"
+            if paired
+            else args.out.with_suffix(args.out.suffix + ".ledger.json")
+        )
+        with log.open("x") as h:
+            json.dump(ledger, h, indent=2)
+    return paths
+
+
+def options(parser, testing=False):
+    parser.add_argument(
+        "--mode",
+        default="frozen",
+        choices=["frozen", "online"] + (["compare"] if testing else []),
+        help="February 2021 onward: frozen, monthly online, or paired test",
     )
-
-
-def options(parser):
     parser.add_argument(
         "--raw", type=Path, help="Cumulative directory of original and appended CSVs"
     )
